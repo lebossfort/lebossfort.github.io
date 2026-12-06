@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu · Le Boss Fort</title>
+<meta name="description" content="Menu du restaurant Le Boss Fort à Mâcon : grillades, kebab, plats turcs. Français, English, Türkçe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, generous, a chalkboard menu in the hand
+   IDEA: the restaurant's own black-and-cream printed menu, made for a phone
+   PICTURE: the crowned MENU header with the chef badge
+   COLOUR and TYPE: charcoal board, cream ink, soft gold accent; Cinzel + Alegreya Sans
+   LAYOUT: header with FR/EN switch, sticky category chips, one column of dishes, two on wide screens */
+:root{color-scheme:dark;--bg:#141414;--ink:#f1e6cf;--soft:#bfb39a;--gold:#d8b36a;--line:#3a352c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#262321 0,#141414 60%) no-repeat;color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.hd{text-align:center;padding:28px 16px 18px;position:relative}
+.badge{width:84px;height:84px;margin:0 auto 6px;display:block}
+.hd h1{font:700 clamp(40px,12vw,64px)/1 Cinzel,serif;margin:4px 0 2px;letter-spacing:.04em}
+.hd .crown{width:46px;height:26px;display:block}
+.hd p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center}
+.orn i{height:1px;width:60px;background:var(--gold);opacity:.6}
+.lang{display:inline-flex;margin:0 auto 14px;border:1px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{font:700 15px "Alegreya Sans",sans-serif;background:none;color:var(--ink);border:0;min-width:48px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#141414}
+.lang button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+</style>
+<header class="hd">
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" id="bfr" aria-pressed="true">FR</button>
+    <button type="button" id="ben" aria-pressed="false">EN</button>
+    <button type="button" id="btr" aria-pressed="false">TR</button>
+  </div>
+  <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="47" fill="none" stroke="#f1e6cf" stroke-width="2"/>
+    <circle cx="50" cy="50" r="41" fill="none" stroke="#f1e6cf" stroke-width="1"/>
+    <path d="M36 44c-6 0-8-8-2-10 1-6 9-7 12-3 3-5 11-4 12 1 6-1 9 7 3 10v12H36z" fill="#f1e6cf"/>
+    <rect x="36" y="56" width="28" height="6" fill="#1c1c1c" stroke="#f1e6cf" stroke-width="1.5"/>
+    <path d="M40 70c4-3 7-3 10 0 3-3 6-3 10 0-4 2-7 1-10-1-3 2-6 3-10 1z" fill="#f1e6cf"/>
+    <path d="M44 24l3 4 3-6 3 6 3-4-1 7H45z" fill="#d8b36a"/>
+  </svg>
+  <div class="orn"><i></i><svg class="crown" viewBox="0 0 46 26" aria-hidden="true"><path d="M3 22 1 6l11 9L23 1l11 14 11-9-2 16z" fill="none" stroke="#d8b36a" stroke-width="2" stroke-linejoin="round"/><path d="M4 24h38" stroke="#d8b36a" stroke-width="2"/></svg><i></i></div>
+  <h1>MENU</h1>
+  <div style="font:600 15px Cinzel,serif;letter-spacing:.12em;color:var(--gold)">Restaurant Le Boss Fort</div>
+  <p id="hint">Touchez une catégorie pour y aller directement.</p>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:rgba(20,20,20,.94);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.nav div{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.nav div::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15px;min-height:40px;display:flex;align-items:center}
+.nav a:focus-visible,.nav a:hover{border-color:var(--gold);color:var(--gold);outline:none}
+</style>
+<nav class="nav" aria-label="Catégories"><div id="nav"></div></nav>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:8px 16px 32px;columns:2 460px;column-gap:40px}
+section{break-inside:avoid;padding-top:22px}
+h2{font:600 21px/1.1 Cinzel,serif;text-align:center;margin:0 0 12px;display:flex;align-items:center;gap:12px;letter-spacing:.05em}
+h2::before,h2::after{content:"";flex:1;height:1px;background:var(--ink);opacity:.45}
+h3{font:600 15px Cinzel,serif;color:var(--gold);margin:14px 0 4px;letter-spacing:.04em}
+.it{padding:9px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:0}
+.r{display:flex;align-items:baseline;gap:8px}
+.n{font-weight:700}
+.dot{flex:1;min-width:12px;border-bottom:2px dotted #5c5446;transform:translateY(-4px)}
+.p{white-space:nowrap;font-weight:700;color:var(--gold)}
+.d{color:var(--soft);font-size:15px;margin-top:2px}
+.note{color:var(--soft);font-size:15px;margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:15px}
+.it.out .n,.it.out .p{text-decoration:line-through;opacity:.5}.it.out .d{opacity:.5}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:5px;background:#8e2a22;color:#fff;font-size:13px;font-weight:700;text-decoration:none;vertical-align:2px;white-space:nowrap}
+.big{font:700 28px Cinzel,serif;color:var(--gold);text-align:center;margin:2px 0 6px}
+</style>
+<main id="menu"></main>
+
+<style>
+.ft{text-align:center;padding:10px 16px 40px}
+.ft p{font:400 40px "Great Vibes",cursive;margin:0}
+.ft small{color:var(--soft);font-size:13px}
+</style>
+<footer class="ft"><p id="bon">Bon appétit !</p><small id="foot">Prix en euros, service compris.</small><div style="margin-top:14px;font-size:15px"><a href="tel:+33385307729" style="color:var(--gold);font-weight:700;text-decoration:none">03 85 30 77 29</a> · <a href="/" style="color:var(--ink)">lebossfort.fr</a></div></footer>
+
+<script>
+{
+// [français, english] — a plain string is the same in both languages
+const M=[
+ {id:"salades",t:["Salades","Salads"],nv:["Salades","Salads"],i:[
+  [["Salade César","Caesar salad"],17,["Salade, tomates, maïs, oignons, escalope de poulet grillé","Lettuce, tomatoes, sweetcorn, onions, grilled chicken breast"]]]},
+ {id:"entrees",t:["Entrées froides","Cold starters"],nv:["Entrées","Starters"],i:[
+  [["Assortiment Mezza","Mezze platter"],6,["Par 2","For 2"]],
+  ["Cacik",3.5,["Entrée de concombre, yaourt, ail","Cucumber, yoghurt and garlic dip"]],
+  ["Pâtlican",3.5,["Aubergine, poivrons grillés et fumés, ail","Smoked aubergine, grilled peppers, garlic"]]]},
+ {id:"grillades",t:["Les assiettes grillades","Grill plates"],nv:["Grillades","Grills"],i:[
+  [["Assiette escalope de poulet grillé","Grilled chicken plate"],18,["Escalope de poulet mariné et grillé, tomates et poivrons grillés, crudités, frites, riz","Marinated grilled chicken breast, grilled tomatoes and peppers, salad, fries, rice"]],
+  [["Assiette Iskender","Iskender plate"],19.5,["Viande de veau 100 % et oignon hachés, pain grillé au beurre, sauce tomate, yaourt, crudités, riz","100% veal minced with onion, butter-toasted bread, tomato sauce, yoghurt, salad, rice"]],
+  [["Assiette du Boss","The Boss plate"],19.5,["Viande émincée et grillée 100 % veau, köfte 100 % bœuf, crudités, frites, riz","Sliced grilled 100% veal, 100% beef köfte, salad, fries, rice"]],
+  [["Assiette grillade mixte","Mixed grill plate"],26,["Viande émincée et grillée 100 % veau, köfte, poulet, steak haché, crudités, frites, riz","Sliced grilled 100% veal, köfte, chicken, beef burger patty, salad, fries, rice"]],
+  [["Assiette Kebab","Kebab plate"],17,["Viande émincée et grillée 100 % veau, crudités, frites, riz","Sliced grilled 100% veal, salad, fries, rice"]],
+  [["Sandwich Kebab ou Galette Kebab","Kebab sandwich or wrap"],9,["En menu avec frites et canette : 13,00 €","As a meal with fries and a can: €13.00"]],
+  [["Supplément viande kebab","Extra kebab meat"],3.5]]},
+ {id:"terre-cuite",t:["Plats en terre cuite","Clay pot dishes"],nv:["Terre cuite","Clay pot"],i:[
+  [["Plat terre cuite Tavuk","Tavuk clay pot"],19,["Poulet, poivrons grillés et aubergine fumée, mozzarella avec riz","Chicken, grilled peppers, smoked aubergine, mozzarella, with rice"]],
+  [["Plat terre cuite Köfte","Köfte clay pot"],19,["Steak de viande hachée maison, poivron grillé et aubergine fumée, mozzarella avec riz","Homemade minced meat patty, grilled pepper, smoked aubergine, mozzarella, with rice"]]]},
+ {id:"frites",t:["Frites","Fries"],nv:["Frites","Fries"],i:[[["Portion de frites","Side of fries"],3],[["Assiette de frites","Plate of fries"],5]]},
+ {id:"enfant",t:["Menu enfant (− 12 ans)","Kids' menu (under 12)"],nv:["Enfant","Kids"],i:[
+  [["Menu enfant avec boisson CapriSun","Kids' meal with a CapriSun drink"],11.5,["Au choix : brochette de poulet grillé, nuggets, viande émincée et grillée 100 % veau, servis avec frites","Choice of grilled chicken skewer, nuggets or sliced grilled 100% veal, served with fries"]]]},
+ {id:"desserts",t:["Les desserts","Desserts"],nv:["Desserts","Desserts"],i:[
+  [["Tiramisu du moment","Tiramisu of the day"],7],
+  [["Fondant au chocolat avec crème anglaise","Chocolate fondant with custard"],7],
+  [["Baklava (fait maison)","Baklava (homemade)"],7.5,["Supplément boule de glace : 2 € la boule · supplément crème de yaourt : 1 €","Add a scoop of ice cream: €2 per scoop · add yoghurt cream: €1"]],
+  ["Künefe",9,["Cheveux d'ange, mozzarella, sirop de sucre · supplément crème de yaourt : 1 €","Shredded pastry, mozzarella, sugar syrup · add yoghurt cream: €1"]]]},
+ {id:"glaces",t:["Les glaces","Ice cream"],nv:["Glaces","Ice cream"],sub:"Nestlé La Laitière",i:[
+  ["Dame Blanche",8.5,["3 boules vanille, sauce caramel, crème fouettée","3 scoops of vanilla, caramel sauce, whipped cream"]],
+  [["Café Liégeois","Café Liégeois (iced coffee sundae)"],8.5,["1 boule café, 2 boules vanille, coulis de chocolat, crème fouettée","1 scoop of coffee, 2 scoops of vanilla, chocolate sauce, whipped cream"]],
+  [["1 boule","1 scoop"],2.5],[["2 boules","2 scoops"],4.5],[["3 boules","3 scoops"],6]],
+  after:[
+   '<p class="note"><b>Crèmes glacées :</b> vanille, chocolat, fraise, caramel beurre salé, café, pistache.<br><b>Sorbets :</b> citron, fruit de la passion.<br>Suppléments : Chantilly 1,50 € · coulis de fruit 0,50 €</p>',
+   '<p class="note"><b>Ice cream flavours:</b> vanilla, chocolate, strawberry, salted butter caramel, coffee, pistachio.<br><b>Sorbets:</b> lemon, passion fruit.<br>Extras: whipped cream €1.50 · fruit sauce €0.50</p>',
+   '<p class="note"><b>Dondurma çeşitleri:</b> vanilya, çikolata, çilek, tuzlu karamel, kahve, fıstık.<br><b>Sorbeler:</b> limon, çarkıfelek meyvesi.<br>Ekstralar: krem şanti 1,50 € · meyve sosu 0,50 €</p>']},
+ {id:"boissons",t:["Les boissons","Soft drinks"],nv:["Boissons","Drinks"],
+  cans:[["Canettes 33 cl","Cans 33 cl"],2.5,["Coca-Cola","Coca-Cola Zéro","Coca-Cola Cherry","Orangina","Fanta","Sprite","Oasis Tropical",["Oasis pomme cassis framboise","Oasis apple blackcurrant raspberry"],"Ice Tea","Perrier","Ayran"]],
+  groups:[[["Jus de fruits","Fruit juices"],[[["Abricot 25 cl","Apricot 25 cl"],3.8],[["Ananas 25 cl","Pineapple 25 cl"],3.8],[["Pomme 25 cl","Apple 25 cl"],3.8],[["Fraise 25 cl","Strawberry 25 cl"],3]]],
+          [["Eaux minérales","Mineral water"],[["Evian 1 L",5],["Evian 50 cl",4],["San Pellegrino 1 L",6],["San Pellegrino 50 cl",5],["Perrier 33 cl",4]]]]},
+ {id:"cafe",t:["Café / Thé","Coffee / Tea"],nv:["Café / Thé","Coffee / Tea"],i:[[["Expresso","Espresso"],2.1],[["Allongé","Long black (allongé)"],2.8],[["Thé turc","Turkish tea"],1.5]]},
+ {id:"vins",t:["Les vins","Wines"],nv:["Vins","Wines"],groups:[
+  [["Vin blanc · Saint-Véran Domaine Paradis","White · Saint-Véran Domaine Paradis"],[[["Verre 12,5 cl","Glass 12.5 cl"],7.5],[["½ bouteille 37,5 cl","Half bottle 37.5 cl"],21],[["Bouteille 75 cl","Bottle 75 cl"],39]]],
+  [["Vin rouge · Côte du Rhône Prieuré de St-Julien","Red · Côte du Rhône Prieuré de St-Julien"],[[["Verre 12,5 cl","Glass 12.5 cl"],6],[["½ bouteille 37,5 cl","Half bottle 37.5 cl"],16],[["Bouteille 75 cl","Bottle 75 cl"],31]]],
+  [["Vin rosé · Côte de Provence Rosé","Rosé · Côte de Provence Rosé"],[[["Verre 12,5 cl","Glass 12.5 cl"],6.5],[["½ bouteille 37,5 cl","Half bottle 37.5 cl"],16],[["Bouteille 75 cl","Bottle 75 cl"],31]]]]},
+ {id:"bieres",t:["Les bières","Beers"],nv:["Bières","Beers"],i:[[["Grimbergen pression 33 cl","Grimbergen draught 33 cl"],5],[["Grimbergen blanche","Grimbergen Blanche (wheat beer)"],4.5],[["Monaco 25 cl","Monaco 25 cl (beer, grenadine & lemonade)"],5.5]]},
+ {id:"sauces",t:["Sauces","Sauces"],nv:["Sauces","Sauces"],chips:[["Sauce blanche","White sauce"],"Harissa",["Mayonnaise","Mayonnaise"],"Ketchup",["Moutarde","Mustard"],["Algérienne","Algerian sauce"],["Samouraï","Samurai sauce"]]}
+];
+const UI={hint:["Touchez une catégorie pour y aller directement.","Tap a category to jump straight to it."],bon:["Bon appétit !","Enjoy your meal!"],foot:["Prix en euros, service compris.","Prices in euros, service included."]};
+let lg=0;
+const TR={
+"Salades":"Salatalar","Salade César":"Sezar salata","Salade, tomates, maïs, oignons, escalope de poulet grillé":"Marul, domates, mısır, soğan, ızgara tavuk göğsü",
+"Entrées froides":"Soğuk mezeler","Entrées":"Mezeler","Assortiment Mezza":"Karışık meze tabağı","Par 2":"2 kişilik",
+"Cacik":"Cacık","Entrée de concombre, yaourt, ail":"Salatalık, yoğurt, sarımsak","Pâtlican":"Patlıcan","Aubergine, poivrons grillés et fumés, ail":"Közlenmiş patlıcan, közlenmiş biber, sarımsak",
+"Les assiettes grillades":"Izgara tabakları","Grillades":"Izgaralar",
+"Assiette escalope de poulet grillé":"Izgara tavuk göğsü tabağı","Escalope de poulet mariné et grillé, tomates et poivrons grillés, crudités, frites, riz":"Marine edilmiş ızgara tavuk göğsü, közlenmiş domates ve biber, salata, patates kızartması, pilav",
+"Assiette Iskender":"İskender tabağı","Viande de veau 100 % et oignon hachés, pain grillé au beurre, sauce tomate, yaourt, crudités, riz":"%100 dana kıyma ve soğan, tereyağlı kızarmış ekmek, domates sosu, yoğurt, salata, pilav",
+"Assiette du Boss":"Boss tabağı","Viande émincée et grillée 100 % veau, köfte 100 % bœuf, crudités, frites, riz":"%100 dana döner, %100 sığır köfte, salata, patates kızartması, pilav",
+"Assiette grillade mixte":"Karışık ızgara tabağı","Viande émincée et grillée 100 % veau, köfte, poulet, steak haché, crudités, frites, riz":"%100 dana döner, köfte, tavuk, hamburger köftesi, salata, patates kızartması, pilav",
+"Assiette Kebab":"Döner tabağı","Viande émincée et grillée 100 % veau, crudités, frites, riz":"%100 dana döner, salata, patates kızartması, pilav",
+"Sandwich Kebab ou Galette Kebab":"Ekmek arası döner veya dürüm","En menu avec frites et canette : 13,00 €":"Menü olarak patates kızartması ve kutu içecekle: 13,00 €",
+"Supplément viande kebab":"Ekstra döner eti",
+"Plats en terre cuite":"Güveç yemekleri","Terre cuite":"Güveç",
+"Plat terre cuite Tavuk":"Tavuk güveç","Poulet, poivrons grillés et aubergine fumée, mozzarella avec riz":"Tavuk, közlenmiş biber ve patlıcan, mozzarella, pilav ile",
+"Plat terre cuite Köfte":"Köfte güveç","Steak de viande hachée maison, poivron grillé et aubergine fumée, mozzarella avec riz":"Ev yapımı köfte, közlenmiş biber ve patlıcan, mozzarella, pilav ile",
+"Frites":"Patates kızartması","Portion de frites":"Porsiyon patates kızartması","Assiette de frites":"Tabak patates kızartması",
+"Menu enfant (− 12 ans)":"Çocuk menüsü (12 yaş altı)","Enfant":"Çocuk","Menu enfant avec boisson CapriSun":"CapriSun içecekli çocuk menüsü",
+"Au choix : brochette de poulet grillé, nuggets, viande émincée et grillée 100 % veau, servis avec frites":"Seçiminiz: ızgara tavuk şiş, nugget veya %100 dana döner, patates kızartması ile",
+"Les desserts":"Tatlılar","Desserts":"Tatlılar","Tiramisu du moment":"Günün tiramisusu","Fondant au chocolat avec crème anglaise":"Krem anglezli çikolatalı sufle",
+"Baklava (fait maison)":"Baklava (ev yapımı)","Supplément boule de glace : 2 € la boule · supplément crème de yaourt : 1 €":"Ekstra dondurma topu: top başı 2 € · ekstra yoğurt kreması: 1 €",
+"Cheveux d'ange, mozzarella, sirop de sucre · supplément crème de yaourt : 1 €":"Tel kadayıf, mozzarella, şerbet · ekstra yoğurt kreması: 1 €",
+"Les glaces":"Dondurmalar","Glaces":"Dondurma","3 boules vanille, sauce caramel, crème fouettée":"3 top vanilya, karamel sos, krem şanti",
+"Café Liégeois":"Café Liégeois (kahveli dondurma)","1 boule café, 2 boules vanille, coulis de chocolat, crème fouettée":"1 top kahve, 2 top vanilya, çikolata sos, krem şanti",
+"1 boule":"1 top","2 boules":"2 top","3 boules":"3 top",
+"Les boissons":"Meşrubatlar","Boissons":"İçecekler","Canettes 33 cl":"Kutu içecekler 33 cl","Oasis pomme cassis framboise":"Oasis elma, frenk üzümü, ahududu",
+"Jus de fruits":"Meyve suları","Abricot 25 cl":"Kayısı 25 cl","Pomme 25 cl":"Elma 25 cl","Fraise 25 cl":"Çilek 25 cl","Eaux minérales":"Sular",
+"Café / Thé":"Kahve / Çay","Allongé":"Uzun espresso (allongé)","Thé turc":"Türk çayı","Expresso":"Espresso",
+"Les vins":"Şaraplar","Vins":"Şaraplar",
+"Vin blanc · Saint-Véran Domaine Paradis":"Beyaz şarap · Saint-Véran Domaine Paradis","Vin rouge · Côte du Rhône Prieuré de St-Julien":"Kırmızı şarap · Côte du Rhône Prieuré de St-Julien","Vin rosé · Côte de Provence Rosé":"Roze şarap · Côte de Provence Rosé",
+"Verre 12,5 cl":"Kadeh 12,5 cl","½ bouteille 37,5 cl":"Yarım şişe 37,5 cl","Bouteille 75 cl":"Şişe 75 cl",
+"Les bières":"Biralar","Bières":"Biralar","Grimbergen pression 33 cl":"Grimbergen fıçı 33 cl","Grimbergen blanche":"Grimbergen Blanche (buğday birası)","Monaco 25 cl":"Monaco 25 cl (bira, nar şurubu, gazoz)",
+"Sauces":"Soslar","Sauce blanche":"Beyaz sos","Mayonnaise":"Mayonez","Moutarde":"Hardal","Algérienne":"Cezayir sosu","Samouraï":"Samuray sos",
+"Touchez une catégorie pour y aller directement.":"Doğrudan gitmek için bir kategoriye dokunun.","Bon appétit !":"Afiyet olsun!","Prix en euros, service compris.":"Fiyatlar euro cinsindendir, servis dahildir."};
+const L=x=>{if(Array.isArray(x)&&x[lg])return x[lg];const f=Array.isArray(x)?x[0]:x;return lg===2?(TR[f]??f):f};
+const fmt=[new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}),new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR'}),new Intl.NumberFormat('tr-TR',{style:'currency',currency:'EUR'})];
+const pr=v=>fmt[lg].format(v);
+// Plats épuisés aujourd'hui : mettre le nom français exact
+const OUT=[];
+const SOLD=["Épuisé","Sold out","Tükendi"];
+const row=(n,p,d)=>{const dd=d?L(d):'',o=OUT.includes(Array.isArray(n)?n[0]:n);return '<div class="it'+(o?' out':'')+'"><div class="r"><span class="n">'+L(n)+'</span>'+(o?'<span class="tag">'+SOLD[lg]+'</span>':'')+'<span class="dot"></span><span class="p">'+pr(p)+'</span></div>'+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'};
+const chips=a=>'<div class="chips">'+a.map(x=>'<span>'+L(x)+'</span>').join('')+'</div>';
+function render(){
+ document.documentElement.lang=['fr','en','tr'][lg];
+ document.getElementById('menu').innerHTML=M.map(s=>'<section id="'+s.id+'"><h2>'+L(s.t)+'</h2>'
+  +(s.sub?'<p class="note" style="text-align:center;margin:-6px 0 6px">'+s.sub+'</p>':'')
+  +(s.cans?'<h3 style="text-align:center">'+L(s.cans[0])+'</h3><div class="big">'+pr(s.cans[1])+'</div>'+chips(s.cans[2]):'')
+  +(s.chips?chips(s.chips):'')
+  +(s.i||[]).map(x=>row(x[0],x[1],x[2])).join('')
+  +(s.groups||[]).map(g=>'<h3>'+L(g[0])+'</h3>'+g[1].map(x=>row(x[0],x[1])).join('')).join('')
+  +(s.after?L(s.after):'')+'</section>').join('');
+ document.getElementById('nav').innerHTML=M.map(s=>'<a href="#'+s.id+'">'+L(s.nv)+'</a>').join('');
+ for(const k in UI)document.getElementById(k).textContent=L(UI[k]);
+ document.getElementById('bfr').setAttribute('aria-pressed',lg===0);
+ document.getElementById('ben').setAttribute('aria-pressed',lg===1);
+ document.getElementById('btr').setAttribute('aria-pressed',lg===2);
+}
+const set=v=>{lg=v;try{localStorage.setItem('bf-lang',v)}catch(e){}render()};
+document.getElementById('bfr').addEventListener('click',()=>set(0));
+document.getElementById('ben').addEventListener('click',()=>set(1));
+document.getElementById('btr').addEventListener('click',()=>set(2));
+try{const s=localStorage.getItem('bf-lang');const nl=navigator.language||'fr';if(s!==null&&[0,1,2].includes(+s))lg=+s;else if(/^tr/i.test(nl))lg=2;else if(!/^fr/i.test(nl))lg=1}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
