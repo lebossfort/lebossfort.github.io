@@ -48,6 +48,22 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
     <button type="button" data-l="0" aria-pressed="true">FR</button><button type="button" data-l="1" aria-pressed="false">EN</button><button type="button" data-l="2" aria-pressed="false">TR</button>
   </div>
 </div></header>
+<style>
+.xmas{background:#9b2d24;color:#fbf1df;text-align:center;font:italic 400 18px Cardo,serif;letter-spacing:.04em;padding:9px 12px;border-bottom:2px solid #a8772a}
+.xmas::before,.xmas::after{content:"❄";font-style:normal;margin:0 10px;opacity:.85}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.snow i{position:absolute;top:-24px;color:#c9a24a;opacity:.6;font-style:normal;text-shadow:0 0 2px rgba(255,255,255,.8);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
+.holly{width:56px;height:32px;display:block}
+.santa{width:120px;margin:0 auto 4px}.santa svg{width:100%;display:block;overflow:visible;animation:bob 2.8s ease-in-out infinite}
+.santa .arm{transform-origin:84px 80px;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}@keyframes bob{50%{transform:translateY(-3px)}}
+.tiles{background:conic-gradient(#2f5d3a 25%,#c62828 0 50%,#2f5d3a 0 75%,#c62828 0) 0 0/34px 34px!important}
+.top{box-shadow:0 1px 0 #fff,0 3px 0 #c62828!important}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.santa svg,.santa .arm{animation:none}}
+</style>
+<div class="xmas" data-t="xmas">Joyeuses fêtes de fin d'année</div>
+<div class="snow" aria-hidden="true"><i style="left:3%;animation-delay:-2s;animation-duration:14s;font-size:14px">❄</i><i style="left:10%;animation-delay:-9s;animation-duration:18s;font-size:10px">✦</i><i style="left:18%;animation-delay:-4s;animation-duration:16s;font-size:16px">❄</i><i style="left:26%;animation-delay:-12s;animation-duration:20s;font-size:11px">✦</i><i style="left:34%;animation-delay:-1s;animation-duration:15s;font-size:13px">❄</i><i style="left:42%;animation-delay:-7s;animation-duration:19s;font-size:10px">✦</i><i style="left:50%;animation-delay:-3s;animation-duration:17s;font-size:15px">❄</i><i style="left:58%;animation-delay:-10s;animation-duration:21s;font-size:11px">✦</i><i style="left:66%;animation-delay:-5s;animation-duration:16s;font-size:14px">❄</i><i style="left:74%;animation-delay:-8s;animation-duration:18s;font-size:10px">✦</i><i style="left:82%;animation-delay:-0s;animation-duration:15s;font-size:16px">❄</i><i style="left:90%;animation-delay:-6s;animation-duration:20s;font-size:11px">✦</i><i style="left:96%;animation-delay:-11s;animation-duration:17s;font-size:13px">❄</i></div>
 
 <style>
 .hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;background:#2a1d12}
@@ -69,7 +85,7 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <section class="hero" id="accueil">
-  <img src="salle-pierre.jpg" alt="La salle du restaurant Le Boss Fort : murs en pierre, poutres en bois et carrelage vert et jaune">
+  <img src="salle-hero.jpg" alt="La salle du restaurant Le Boss Fort : murs en pierre, poutres en bois et carrelage vert et jaune">
   <div class="in">
     <div class="kick" data-t="kick">Restaurant</div>
     <h1>Le Boss Fort</h1>
@@ -114,7 +130,22 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 @media(max-width:820px){.spec{grid-template-columns:minmax(0,1fr)}.welcome{aspect-ratio:4/3}}
 </style>
 <section class="band"><div class="wrap intro">
-  <div class="orn" aria-hidden="true"><i></i><svg width="40" height="22" viewBox="0 0 46 26"><path d="M3 22 1 6l11 9L23 1l11 14 11-9-2 16z" fill="none" stroke="#e2b23a" stroke-width="2.5" stroke-linejoin="round"/></svg><i></i></div>
+  <div class="santa" aria-hidden="true"><svg viewBox="0 0 120 110">
+<ellipse cx="60" cy="104" rx="34" ry="4" fill="#000" opacity=".08"/>
+<path d="M28 104c0-22 14-36 32-36s32 14 32 36z" fill="#c62828"/>
+<path d="M52 70h16v34H52z" fill="#fbf1df"/><circle cx="60" cy="80" r="2" fill="#2a1d12"/><circle cx="60" cy="90" r="2" fill="#2a1d12"/>
+<path d="M28 98h64v6H28z" fill="#2a1d12"/><rect x="55" y="97" width="10" height="8" rx="1" fill="#d8b36a"/>
+<g class="arm"><path d="M84 80c6-6 10-16 14-26" stroke="#c62828" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="99" cy="50" r="7" fill="#2f5d3a"/><path d="M90 60h12" stroke="#fbf1df" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M36 82c-4 6-6 12-4 18" stroke="#c62828" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="32" cy="100" r="6" fill="#2f5d3a"/>
+<circle cx="60" cy="44" r="19" fill="#f2c4a2"/>
+<path d="M39 46c0 20 10 30 21 30s21-10 21-30c-6 6-14 8-21 8s-15-2-21-8z" fill="#fbf1df"/>
+<path d="M50 57c4-4 16-4 20 0-4 3-16 3-20 0z" fill="#fff"/><path d="M56 60c2 2 6 2 8 0" stroke="#a11f18" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="53" cy="43" r="2.4" fill="#2a1d12"/><circle cx="67" cy="43" r="2.4" fill="#2a1d12"/><circle cx="60" cy="49" r="3.2" fill="#e08a7a"/>
+<circle cx="48" cy="50" r="3" fill="#f19a8a" opacity=".6"/><circle cx="72" cy="50" r="3" fill="#f19a8a" opacity=".6"/>
+<path d="M38 34c4-18 30-24 44-6l8 14-8 2c-6-8-16-12-26-10s-14 4-18 0z" fill="#c62828"/>
+<path d="M37 33c8-4 38-4 46 0v7c-8-3-38-3-46 0z" fill="#fbf1df"/><circle cx="91" cy="43" r="5" fill="#fbf1df"/>
+</svg></div>
+  <div class="orn" aria-hidden="true"><i></i><svg class="holly" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 20C22 8 10 10 4 6c2 6 0 10 4 14-3 1-5 3-6 6 8-2 14 2 22-2" fill="#2f6b45"/><path d="M30 20c8-12 20-10 26-14-2 6 0 10-4 14 3 1 5 3 6 6-8-2-14 2-22-2" fill="#3a7d52"/><circle cx="26" cy="22" r="4" fill="#b3261e"/><circle cx="34" cy="22" r="4" fill="#c9372c"/><circle cx="30" cy="27" r="4" fill="#a11f18"/><circle cx="25" cy="21" r="1.2" fill="#fff" opacity=".6"/></svg><i></i></div>
   <h2 data-t="aboutT">Le goût du grill, la générosité turque</h2>
   <p class="lead" data-t="aboutP">Assiette Iskender, köfte, kebab 100 % veau, plats mijotés en terre cuite, baklava et künefe : une cuisine généreuse, à partager le midi comme le soir.</p>
   <div class="spec">
@@ -325,6 +356,7 @@ const S={
  hoursT:["Horaires","Opening hours","Çalışma saatleri"],hoursP:["Du mercredi au dimanche, le midi et le soir.","Wednesday to Sunday, lunch and dinner.","Çarşambadan pazara, öğle ve akşam."],
  photosT:["En images","Gallery","Fotoğraflar"],c1:["La salle, côté pierre","The stone-walled dining room","Taş duvarlı salon"],c2:["L'entrée du restaurant","The entrance","Restoranın girişi"],c3:["La salle et sa fresque","The dining room and its mural","Salon ve duvar resmi"],
  contactT:["Nous trouver","Find us","Bize ulaşın"],contactP:["Sur place ou à emporter, on vous attend.","Eat in or take away, we look forward to seeing you.","Restoranda veya paket servis, sizi bekliyoruz."],
+ xmas:["Joyeuses fêtes de fin d'année","Happy holidays","Mutlu yıllar"],
  bon:["Bon appétit !","Enjoy your meal!","Afiyet olsun!"],
  closed:["Fermé","Closed","Kapalı"],openNow:["Ouvert maintenant · jusqu'à ","Open now · until ","Şu an açık · kapanış "],
  closedNow:["Fermé · ouvre ","Closed · opens ","Kapalı · açılış "],today:["aujourd'hui à ","today at ","bugün "],
