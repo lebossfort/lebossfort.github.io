@@ -6,32 +6,35 @@
 <title>Menu · Le Boss Fort</title>
 <meta name="description" content="Menu du restaurant Le Boss Fort à Mâcon : grillades, kebab, plats turcs. Français, English, Türkçe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Fira+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, generous, a chalkboard menu in the hand
    IDEA: the restaurant's own black-and-cream printed menu, made for a phone
    PICTURE: the crowned MENU header with the chef badge
    COLOUR and TYPE: charcoal board, cream ink, soft gold accent; Cinzel + Alegreya Sans
    LAYOUT: header with FR/EN switch, sticky category chips, one column of dishes, two on wide screens */
-:root{color-scheme:dark;--bg:#1d1611;--ink:#f1e6cf;--soft:#bfb39a;--gold:#d8b36a;--line:#3a352c}
+:root{color-scheme:light;--bg:#fbf6ec;--ink:#2a1d12;--soft:#6b5946;--gold:#a8772a;--line:#d9c9ac}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2e2219 0,#1d1611 60%) no-repeat;color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="frame" aria-hidden="true"></div>
 <style>
 .hd{text-align:center;padding:28px 16px 18px;position:relative}
-.badge{width:130px;height:130px;margin:0 auto 8px;display:block}
-.hd h1{font:700 clamp(40px,12vw,64px)/1 Cinzel,serif;margin:4px 0 2px;letter-spacing:.04em}
+.badge{width:120px;height:120px;margin:0 auto 8px;display:block}
+.frame{position:fixed;inset:8px;border:1.5px solid var(--gold);pointer-events:none;z-index:40}.frame::after{content:"";position:absolute;inset:4px;border:.75px solid var(--gold)}
+body{padding:10px}
+.hd h1{font:700 clamp(40px,12vw,60px)/1 Cardo,serif;margin:4px 0 2px;letter-spacing:.08em}
 .hd .crown{width:46px;height:26px;display:block}
 .hd p{margin:6px 0 0;color:var(--soft);font-size:15px}
 .orn{display:flex;align-items:center;gap:10px;justify-content:center}
 .orn i{height:1px;width:60px;background:var(--gold);opacity:.6}
 .lang{display:inline-flex;margin:0 auto 14px;border:1px solid var(--gold);border-radius:999px;overflow:hidden}
-.lang button{font:700 15px "Alegreya Sans",sans-serif;background:none;color:var(--ink);border:0;min-width:48px;min-height:44px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--gold);color:#141414}
+.lang button{font:700 15px "Fira Sans",sans-serif;background:none;color:var(--ink);border:0;min-width:48px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#fff}
 .lang button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 </style>
 <header class="hd">
@@ -40,15 +43,15 @@ body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2e2219 0,#1d1
     <button type="button" id="ben" aria-pressed="false">EN</button>
     <button type="button" id="btr" aria-pressed="false">TR</button>
   </div>
-  <img class="badge" src="logo-clair.png" alt="Restaurant Le Boss Fort">
+  <img class="badge" src="logo.png" alt="Restaurant Le Boss Fort">
   <div class="orn"><i></i><svg class="crown" viewBox="0 0 46 26" aria-hidden="true"><path d="M3 22 1 6l11 9L23 1l11 14 11-9-2 16z" fill="none" stroke="#d8b36a" stroke-width="2" stroke-linejoin="round"/><path d="M4 24h38" stroke="#d8b36a" stroke-width="2"/></svg><i></i></div>
   <h1>MENU</h1>
-  <div style="font:600 15px Cinzel,serif;letter-spacing:.12em;color:var(--gold)">Restaurant Le Boss Fort</div>
+  <div style="font:600 15px Cardo,serif;letter-spacing:.12em;color:var(--gold)">Restaurant Le Boss Fort</div>
   <p id="hint">Touchez une catégorie pour y aller directement.</p>
 </header>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:rgba(29,22,17,.95);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(251,246,236,.97);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
 .nav div{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
 .nav div::-webkit-scrollbar{display:none}
 .nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15px;min-height:40px;display:flex;align-items:center}
@@ -59,14 +62,14 @@ body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2e2219 0,#1d1
 <style>
 main{max-width:1100px;margin:0 auto;padding:8px 16px 32px;columns:2 460px;column-gap:40px}
 section{break-inside:avoid;padding-top:22px}
-h2{font:600 21px/1.1 Cinzel,serif;text-align:center;margin:0 0 12px;display:flex;align-items:center;gap:12px;letter-spacing:.05em}
-h2::before,h2::after{content:"";flex:1;height:1px;background:var(--ink);opacity:.45}
-h3{font:600 15px Cinzel,serif;color:var(--gold);margin:14px 0 4px;letter-spacing:.04em}
+h2{font:700 20px/1.1 Cardo,serif;text-transform:uppercase;letter-spacing:.12em!important;text-align:center;margin:0 0 12px;display:flex;align-items:center;gap:12px;letter-spacing:.05em}
+h2::before,h2::after{content:"";flex:1;height:1px;background:var(--gold)}
+h3{font:600 14px "Fira Sans",sans-serif;color:var(--gold);margin:14px 0 4px;letter-spacing:.06em;text-transform:uppercase}
 .it{padding:9px 0;border-bottom:1px dashed var(--line)}
 .it:last-child{border-bottom:0}
 .r{display:flex;align-items:baseline;gap:8px}
 .n{font-weight:700}
-.dot{flex:1;min-width:12px;border-bottom:2px dotted #5c5446;transform:translateY(-4px)}
+.dot{flex:1;min-width:12px;border-bottom:1.5px dotted #b9a684;transform:translateY(-4px)}
 .p{white-space:nowrap;font-weight:700;color:var(--gold)}
 .d{color:var(--soft);font-size:15px;margin-top:2px}
 .note{color:var(--soft);font-size:15px;margin:8px 0 0}
@@ -74,13 +77,13 @@ h3{font:600 15px Cinzel,serif;color:var(--gold);margin:14px 0 4px;letter-spacing
 .chips span{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:15px}
 .it.out .n,.it.out .p{text-decoration:line-through;opacity:.5}.it.out .d{opacity:.5}
 .tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:5px;background:#8e2a22;color:#fff;font-size:13px;font-weight:700;text-decoration:none;vertical-align:2px;white-space:nowrap}
-.big{font:700 28px Cinzel,serif;color:var(--gold);text-align:center;margin:2px 0 6px}
+.big{font:700 28px Cardo,serif;color:var(--gold);text-align:center;margin:2px 0 6px}
 </style>
 <main id="menu"></main>
 
 <style>
 .ft{text-align:center;padding:10px 16px 40px}
-.ft p{font:400 40px "Great Vibes",cursive;margin:0}
+.ft p{font:italic 400 30px Cardo,serif;margin:0}
 .ft small{color:var(--soft);font-size:13px}
 </style>
 <footer class="ft"><p id="bon">Bon appétit !</p><small id="foot">Prix en euros, service compris.</small><div style="margin-top:14px;font-size:15px"><a href="tel:+33385307729" style="color:var(--gold);font-weight:700;text-decoration:none">03 85 30 77 29</a> · <a href="/" style="color:var(--ink)">lebossfort.fr</a></div></footer>
