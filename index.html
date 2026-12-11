@@ -29,7 +29,7 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.97);color:var(--ink);border-bottom:1.5px solid var(--gold);box-shadow:0 1px 0 #fff,0 3px 0 var(--gold)}
 .top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(4vw,14px);flex-wrap:wrap}
-.brand{font:700 21px Cardo,serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:9px;font:700 14px/1 "Fira Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}.brand img{width:34px;height:34px;border-radius:50%;display:block}
 .links{display:flex;gap:4px;flex-wrap:wrap}
 .links a{color:var(--ink);text-decoration:none;padding:10px 10px;font-weight:500;border-radius:8px}
 .links a:hover,.links a:focus-visible{background:#efe4cf;outline:none}
@@ -37,12 +37,12 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .lang button{font:700 14px "Fira Sans",sans-serif;background:none;color:var(--ink);border:0;min-width:44px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--gold);color:#fff}
 .lang button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
-@media(max-width:600px){.links{order:3;width:100%;justify-content:space-between}.links a{padding:8px 6px;font-size:15px}}
+@media(max-width:600px){.links{order:3;width:100%;justify-content:space-between}.links a{padding:8px 5px;font-size:14.5px}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#accueil">Le Boss Fort</a>
+  <a class="brand" href="#accueil"><img src="logo.png" alt="">Le Boss Fort</a>
   <nav class="links" aria-label="Navigation">
-    <a href="#menu" data-t="nMenu">Menu</a><a href="#horaires" data-t="nHours">Horaires</a><a href="#photos" data-t="nPhotos">Photos</a><a href="#contact" data-t="nContact" id="navContact">Contact</a>
+    <a href="#accueil" data-t="nHome">Accueil</a><a href="#menu" data-t="nMenu">Menu</a><a href="#horaires" data-t="nHours">Horaires</a><a href="#photos" data-t="nPhotos">Photos</a><a href="#contact" data-t="nContact" id="navContact">Contact</a>
   </nav>
   <div class="lang" role="group" aria-label="Langue / Language / Dil">
     <button type="button" data-l="0" aria-pressed="true">FR</button><button type="button" data-l="1" aria-pressed="false">EN</button><button type="button" data-l="2" aria-pressed="false">TR</button>
@@ -62,8 +62,25 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .top{box-shadow:0 1px 0 #fff,0 3px 0 #c62828!important}
 @media (prefers-reduced-motion:reduce){.snow{display:none}.santa svg,.santa .arm{animation:none}}
 </style>
-<div class="xmas" data-t="xmas">Joyeuses fêtes de fin d'année</div>
-<div class="snow" aria-hidden="true"><i style="left:3%;animation-delay:-2s;animation-duration:14s;font-size:14px">❄</i><i style="left:10%;animation-delay:-9s;animation-duration:18s;font-size:10px">✦</i><i style="left:18%;animation-delay:-4s;animation-duration:16s;font-size:16px">❄</i><i style="left:26%;animation-delay:-12s;animation-duration:20s;font-size:11px">✦</i><i style="left:34%;animation-delay:-1s;animation-duration:15s;font-size:13px">❄</i><i style="left:42%;animation-delay:-7s;animation-duration:19s;font-size:10px">✦</i><i style="left:50%;animation-delay:-3s;animation-duration:17s;font-size:15px">❄</i><i style="left:58%;animation-delay:-10s;animation-duration:21s;font-size:11px">✦</i><i style="left:66%;animation-delay:-5s;animation-duration:16s;font-size:14px">❄</i><i style="left:74%;animation-delay:-8s;animation-duration:18s;font-size:10px">✦</i><i style="left:82%;animation-delay:-0s;animation-duration:15s;font-size:16px">❄</i><i style="left:90%;animation-delay:-6s;animation-duration:20s;font-size:11px">✦</i><i style="left:96%;animation-delay:-11s;animation-duration:17s;font-size:13px">❄</i></div>
+<style>
+.xmas{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px!important}
+.xmas::before,.xmas::after{display:none!important}
+.xmas>span{flex:1;text-align:center;font-size:17px;line-height:1.15}
+.xmas .gift,.xmas .mus{position:relative!important;inset:auto!important;flex:none;width:42px!important;height:42px!important;padding:0!important;margin:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
+.xmas .gift span{display:none}.xmas .gift svg{width:30px;height:30px}.xmas .mus svg{width:21px;height:21px}
+.xmas .mus .eq{bottom:6px}.xmas .mus[aria-pressed=true] svg{transform:translateY(-3px)}
+.swhint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:46;background:#2a1d12;color:#fbf1df;font:600 14px "Fira Sans",sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .4s}
+.swhint.on{opacity:1}.swhint b{display:inline-block;animation:nudge2 1.1s ease-in-out infinite}
+@keyframes nudge2{50%{transform:translateX(-6px)}}
+.js-pg .pg{will-change:transform}
+.gal{overflow-x:hidden!important;touch-action:pan-y}
+.js-pg #pages>.pg:not(#pg-accueil){padding-top:46px}
+.js-pg .pg.drag{transition:none!important}.js-pg .pg.back{transition:transform .3s ease,opacity .3s ease}
+@media (prefers-reduced-motion:reduce){.swhint b{animation:none}}
+</style>
+<div class="xmas"><button type="button" class="mus" id="mus" aria-pressed="false" aria-label="Musique de Noël"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button><span data-t="xmas">Joyeuses fêtes de fin d'année</span><button type="button" class="gift" id="gift" aria-label="Cadeau"><svg viewBox="0 0 64 64"><g class="lid"><rect x="6" y="18" width="52" height="12" rx="2" fill="#c62828"/><rect x="28" y="18" width="8" height="12" fill="#f6c344"/><path d="M32 18c-6-10-18-10-16-2 2 5 10 3 16 2zM32 18c6-10 18-10 16-2-2 5-10 3-16 2z" fill="#f6c344"/></g><rect x="10" y="30" width="44" height="28" rx="2" fill="#2f5d3a"/><rect x="28" y="30" width="8" height="28" fill="#f6c344"/></svg><span data-t="giftBtn">Un cadeau pour vous</span></button></div>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<div class="snow" aria-hidden="true"><i style="left:41%;animation-delay:-19.0s,-1.6s;animation-duration:10.6s,5.5s;font-size:10px;opacity:0.61">❄</i><i style="left:64%;animation-delay:-4.3s,-0.3s;animation-duration:15.0s,3.7s;font-size:17px;opacity:0.64">❄</i><i style="left:28%;animation-delay:-12.6s,-2.3s;animation-duration:10.7s,4.8s;font-size:9px;opacity:0.89">❄</i><i style="left:71%;animation-delay:-17.2s,-1.2s;animation-duration:11.7s,3.4s;font-size:13px;opacity:0.70">❅</i><i style="left:13%;animation-delay:-11.6s,-2.6s;animation-duration:14.5s,4.6s;font-size:10px;opacity:0.70">❅</i><i style="left:63%;animation-delay:-13.6s,-1.7s;animation-duration:13.8s,4.8s;font-size:16px;opacity:0.61">❅</i><i style="left:23%;animation-delay:-14.0s,-1.0s;animation-duration:16.9s,4.6s;font-size:14px;opacity:0.78">❆</i><i style="left:77%;animation-delay:-19.6s,-0.5s;animation-duration:15.0s,5.3s;font-size:11px;opacity:0.87">✦</i><i style="left:5%;animation-delay:-19.2s,-0.3s;animation-duration:16.7s,5.4s;font-size:14px;opacity:0.60">❆</i><i style="left:76%;animation-delay:-9.9s,-3.2s;animation-duration:10.8s,3.3s;font-size:13px;opacity:0.66">❄</i><i style="left:7%;animation-delay:-14.6s,-1.2s;animation-duration:16.9s,5.0s;font-size:16px;opacity:0.58">✦</i><i style="left:85%;animation-delay:-6.9s,-3.8s;animation-duration:14.3s,4.8s;font-size:16px;opacity:0.48">❆</i><i style="left:16%;animation-delay:-14.8s,-1.6s;animation-duration:21.0s,4.5s;font-size:11px;opacity:0.65">❆</i><i style="left:17%;animation-delay:-16.4s,-3.5s;animation-duration:13.3s,4.2s;font-size:14px;opacity:0.76">✦</i><i style="left:29%;animation-delay:-3.0s,-0.7s;animation-duration:12.8s,3.7s;font-size:16px;opacity:0.82">❅</i><i style="left:33%;animation-delay:-5.6s,-0.6s;animation-duration:16.4s,4.8s;font-size:14px;opacity:0.88">❄</i><i style="left:58%;animation-delay:-18.0s,-3.1s;animation-duration:20.5s,5.4s;font-size:15px;opacity:0.63">✦</i><i style="left:13%;animation-delay:-9.6s,-1.6s;animation-duration:12.3s,6.0s;font-size:16px;opacity:0.52">❆</i><i style="left:76%;animation-delay:-1.1s,-0.0s;animation-duration:11.8s,3.3s;font-size:14px;opacity:0.73">❄</i><i style="left:26%;animation-delay:-12.3s,-0.6s;animation-duration:13.0s,4.0s;font-size:14px;opacity:0.66">❄</i><i style="left:62%;animation-delay:-19.9s,-1.9s;animation-duration:15.8s,3.3s;font-size:10px;opacity:0.79">❆</i><i style="left:61%;animation-delay:-16.6s,-0.6s;animation-duration:10.3s,5.9s;font-size:17px;opacity:0.61">❄</i><i style="left:97%;animation-delay:-10.6s,-3.9s;animation-duration:20.4s,5.1s;font-size:13px;opacity:0.68">❅</i><i style="left:45%;animation-delay:-15.4s,-2.1s;animation-duration:19.3s,4.0s;font-size:12px;opacity:0.73">❅</i><i style="left:30%;animation-delay:-16.4s,-3.0s;animation-duration:12.7s,4.6s;font-size:14px;opacity:0.78">❄</i><i style="left:35%;animation-delay:-9.4s,-0.8s;animation-duration:17.3s,4.0s;font-size:14px;opacity:0.88">❆</i><i style="left:10%;animation-delay:-4.4s,-0.9s;animation-duration:12.4s,3.6s;font-size:18px;opacity:0.89">❄</i><i style="left:61%;animation-delay:-18.2s,-1.4s;animation-duration:17.7s,5.5s;font-size:10px;opacity:0.86">❅</i><i style="left:61%;animation-delay:-17.8s,-1.7s;animation-duration:17.6s,3.3s;font-size:15px;opacity:0.66">❄</i><i style="left:92%;animation-delay:-3.2s,-4.0s;animation-duration:10.3s,4.8s;font-size:16px;opacity:0.81">❅</i><i style="left:78%;animation-delay:-16.5s,-3.9s;animation-duration:17.9s,4.1s;font-size:17px;opacity:0.70">❄</i><i style="left:1%;animation-delay:-16.0s,-2.9s;animation-duration:11.2s,5.2s;font-size:11px;opacity:0.65">❅</i><i style="left:27%;animation-delay:-0.6s,-0.9s;animation-duration:16.0s,5.3s;font-size:14px;opacity:0.57">✦</i><i style="left:16%;animation-delay:-1.2s,-3.0s;animation-duration:20.8s,5.0s;font-size:17px;opacity:0.64">❅</i></div>
 
 <style>
 .hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;background:#2a1d12}
@@ -84,6 +101,20 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .cw{margin:0;display:flex;flex-direction:column;line-height:1.2}.cw strong{font:600 17px/1.2 Cardo,serif;color:#fff}.cw span{font-size:15px;color:#e6d9c0;margin-top:2px}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
+<style>
+.js-pg .pg{display:none}
+.js-pg .pg.on{display:block}
+.js-pg .pg.in-r{animation:inR .42s cubic-bezier(.2,.8,.2,1)}
+.js-pg .pg.in-l{animation:inL .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{transform:translateX(100%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes inL{from{transform:translateX(-100%);opacity:.4}to{transform:none;opacity:1}}
+#pages{overflow-x:clip}
+.links a.on{color:#c62828;background:#f6e9e6}
+.js-pg #pg-menu,.js-pg #pg-horaires,.js-pg #pg-photos{min-height:70vh}.js-pg #pg-contact #contact{min-height:calc(100vh - 380px)}
+.js-pg #photos{padding-top:clamp(40px,6vw,80px)}
+@media (prefers-reduced-motion:reduce){.js-pg .pg.in-r,.js-pg .pg.in-l{animation:none}}
+</style>
+<main id="pages"><div class="pg" id="pg-accueil">
 <section class="hero" id="accueil">
   <img src="salle-hero.jpg" alt="La salle du restaurant Le Boss Fort : murs en pierre, poutres en bois et carrelage vert et jaune">
   <div class="in">
@@ -130,13 +161,13 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 @media(max-width:820px){.spec{grid-template-columns:minmax(0,1fr)}.welcome{aspect-ratio:4/3}}
 </style>
 <section class="band"><div class="wrap intro">
-  <div class="santa" aria-hidden="true"><svg viewBox="0 0 120 110">
+  <div class="santa" id="santa" style="position:relative" title="Ho ho ho !"><svg viewBox="0 0 120 110">
 <ellipse cx="60" cy="104" rx="34" ry="4" fill="#000" opacity=".08"/>
 <path d="M28 104c0-22 14-36 32-36s32 14 32 36z" fill="#c62828"/>
 <path d="M52 70h16v34H52z" fill="#fbf1df"/><circle cx="60" cy="80" r="2" fill="#2a1d12"/><circle cx="60" cy="90" r="2" fill="#2a1d12"/>
 <path d="M28 98h64v6H28z" fill="#2a1d12"/><rect x="55" y="97" width="10" height="8" rx="1" fill="#d8b36a"/>
 <g class="arm"><path d="M84 80c6-6 10-16 14-26" stroke="#c62828" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="99" cy="50" r="7" fill="#2f5d3a"/><path d="M90 60h12" stroke="#fbf1df" stroke-width="4" stroke-linecap="round"/></g>
-<path d="M36 82c-4 6-6 12-4 18" stroke="#c62828" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="32" cy="100" r="6" fill="#2f5d3a"/>
+<g class="la"><path d="M36 82c-4 6-6 12-4 18" stroke="#c62828" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="32" cy="100" r="6" fill="#2f5d3a"/></g><g class="flexa"><g class="fl"><path d="M38 82Q24 86 16 77" stroke="#c62828" stroke-width="11" stroke-linecap="round" fill="none"/><ellipse class="bi" cx="26" cy="79" rx="7" ry="5.5" fill="#d93a30"/><path d="M16 77L19 61" stroke="#c62828" stroke-width="10" stroke-linecap="round"/><path d="M13 66h12" stroke="#fbf1df" stroke-width="4" stroke-linecap="round"/><circle cx="19" cy="57" r="6.5" fill="#2f5d3a"/></g><g class="fr"><path d="M82 82Q96 86 104 77" stroke="#c62828" stroke-width="11" stroke-linecap="round" fill="none"/><ellipse class="bi" cx="94" cy="79" rx="7" ry="5.5" fill="#d93a30"/><path d="M104 77L101 61" stroke="#c62828" stroke-width="10" stroke-linecap="round"/><path d="M95 66h12" stroke="#fbf1df" stroke-width="4" stroke-linecap="round"/><circle cx="101" cy="57" r="6.5" fill="#2f5d3a"/></g></g>
 <circle cx="60" cy="44" r="19" fill="#f2c4a2"/>
 <path d="M39 46c0 20 10 30 21 30s21-10 21-30c-6 6-14 8-21 8s-15-2-21-8z" fill="#fbf1df"/>
 <path d="M50 57c4-4 16-4 20 0-4 3-16 3-20 0z" fill="#fff"/><path d="M56 60c2 2 6 2 8 0" stroke="#a11f18" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -181,13 +212,14 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .it{padding:8px 0;border-bottom:1px dashed var(--line)}.it:last-child{border-bottom:0}
 .r{display:flex;align-items:baseline;gap:8px}.n{font-weight:700}
 .dot{flex:1;min-width:12px;border-bottom:1.5px dotted #b9a684;transform:translateY(-4px)}
-.p{white-space:nowrap;font-weight:700;color:var(--gold)}
+.p{white-space:nowrap;font-weight:700;color:#c62828}
 .d,.note{color:var(--soft);font-size:15px;margin-top:2px}.note{margin:8px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{border:1px solid var(--line);background:#fffaf0;border-radius:6px;padding:3px 9px;font-size:15px}
-.big{font:700 28px Cardo,serif;color:var(--gold);text-align:center;margin:2px 0 6px}
+.big{font:700 28px Cardo,serif;color:#c62828;text-align:center;margin:2px 0 6px}
 .it.out .n,.it.out .p{text-decoration:line-through;opacity:.5}.it.out .d{opacity:.5}
 .tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:5px;background:#8e2a22;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
 </style>
+</div><div class="pg" id="pg-menu">
 <section class="band" id="menu"><div class="wrap">
   <h2>Menu</h2>
   <p class="lead" data-t="menuP">Touchez une catégorie pour y aller directement.</p>
@@ -205,6 +237,7 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .hrow.today{background:color-mix(in srgb,var(--mus) 22%,transparent)}
 .hrow .sl{display:block}
 </style>
+</div><div class="pg" id="pg-horaires">
 <section class="band" id="horaires"><div class="wrap hgrid">
   <div>
     <h2 data-t="hoursT">Horaires</h2>
@@ -222,6 +255,7 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .gnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
 .gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 </style>
+</div><div class="pg" id="pg-photos">
 <section class="band" id="photos"><div class="wrap">
   <h2 data-t="photosT">En images</h2>
   <div class="gnav"><button type="button" id="gp" aria-label="Précédent">‹</button><button type="button" id="gn" aria-label="Suivant">›</button></div>
@@ -236,9 +270,11 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 #contact{background:#f3e9d6;color:var(--ink);border-top:1.5px solid var(--gold)}
 #contact .lead{color:var(--soft)}
 .cgrid{display:flex;gap:12px;flex-wrap:wrap}
+.cbtn.ig{background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)}.cbtn.ig .igr{display:flex;align-items:center;gap:8px}.cbtn.ig svg{width:22px;height:22px}.cbtn.ig small{color:#fff;opacity:.9}
 .cbtn{display:inline-flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 20px;border-radius:12px;background:var(--gold);color:#fff;text-decoration:none;font-weight:700}
 .cbtn small{font-weight:400;color:#fbf1df}
 </style>
+</div><div class="pg" id="pg-contact">
 <section class="band" id="contact" hidden><div class="wrap">
   <h2 data-t="contactT">Nous trouver</h2>
   <p class="lead" data-t="contactP">Sur place ou à emporter, on vous attend.</p>
@@ -250,9 +286,27 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .ft p{font:italic 400 30px Cardo,serif;color:var(--ink);margin:0}
 .ft small{font-size:13px}
 </style>
+</div></main>
 <div class="tiles" aria-hidden="true"></div>
 <footer class="ft"><p data-t="bon">Bon appétit !</p><small>© Le Boss Fort</small></footer>
 
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden><div class="card"><div class="burst" aria-hidden="true">🎁</div><h3 id="popT" data-t="giftT">Joyeux Noël !</h3><p data-t="giftP">Toute l'équipe du Boss Fort vous remercie pour votre fidélité et vous souhaite de très belles fêtes de fin d'année.</p><button type="button" id="popX" data-t="giftOk">Merci !</button></div></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<style>
+.mus{position:fixed;right:12px;bottom:84px;z-index:45;width:52px;height:52px;border-radius:50%;border:2px solid #a8772a;background:#fffaf0;color:#9b2d24;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mus svg{width:26px;height:26px}
+.mus .eq{display:none;position:absolute;bottom:9px;gap:2px;align-items:flex-end;height:9px}
+.mus .eq i{width:3px;background:#2f5d3a;border-radius:1px;animation:eq .8s ease-in-out infinite}
+.mus .eq i:nth-child(2){animation-delay:.2s}.mus .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:9px}}
+.mus[aria-pressed=true]{background:#9b2d24;color:#fff;border-color:#c9a24a}
+.mus[aria-pressed=true] svg{transform:translateY(-4px)}
+.mus[aria-pressed=true] .eq{display:flex}.mus[aria-pressed=true] .eq i{background:#ffd77a}
+.mus:not([aria-pressed=true])::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #c9a24a;animation:ping 2.4s ease-out infinite;opacity:0}
+@keyframes ping{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mus::after,.mus .eq i{animation:none}}
+</style>
+<div class="swhint" id="swhint" aria-hidden="true"><b>←</b> <span data-t="swipe">Glissez pour changer de page</span> <b>→</b></div>
 <script>
 {
 const M=[
@@ -338,10 +392,14 @@ const TR={
 "Touchez une catégorie pour y aller directement.":"Doğrudan gitmek için bir kategoriye dokunun.","Bon appétit !":"Afiyet olsun!","Prix en euros, service compris.":"Fiyatlar euro cinsindendir, servis dahildir."};
 
 // Coordonnées : à remplir quand on les a (la section Contact s'affiche toute seule)
-const INFO={adresse:"",tel:"03 85 30 77 29",maps:""};
+const INFO={adresse:"",tel:"03 85 30 77 29",maps:"",insta:"https://www.instagram.com/lebossfort71/",instaNom:"@lebossfort71"};
 const OUT=[];
 const S={
- nMenu:["Menu","Menu","Menü"],nHours:["Horaires","Opening hours","Saatler"],nPhotos:["Photos","Photos","Fotoğraflar"],nContact:["Contact","Contact","İletişim"],
+ stKick:["Notre spécialité","Our speciality","Spesiyalimiz"],stDish:["Assiette Kebab","Kebab plate","Döner tabağı"],
+ stDesc:["Viande émincée et grillée 100 % veau, crudités, frites, riz","Sliced grilled 100% veal, salad, fries, rice","%100 dana döner, salata, patates kızartması, pilav"],
+ stHint:["Faites tourner le plat du doigt","Spin the dish with your finger","Tabağı parmağınızla çevirin"],
+ swipe:["Glissez pour changer de page","Swipe to change page","Sayfa değiştirmek için kaydırın"],
+ nHome:["Accueil","Home","Ana sayfa"],nMenu:["Menu","Menu","Menü"],nHours:["Horaires","Opening hours","Saatler"],nPhotos:["Photos","Photos","Fotoğraflar"],nContact:["Contact","Contact","İletişim"],
  kick:["Restaurant","Restaurant","Restoran"],
  tag:["Grillades et spécialités turques, servies dans une salle en pierre aux poutres anciennes.","Grills and Turkish specialities, served in a stone-walled room under old wooden beams.","Taş duvarlı, eski ahşap kirişli salonumuzda ızgaralar ve Türk lezzetleri."],
  seeMenu:["Voir le menu","See the menu","Menüyü gör"],book:["Sur place ou à emporter","Eat in or take away","Restoranda veya paket"],take:["Réservez votre table par téléphone","Book your table by phone","Masanızı telefonla ayırtın"],seeHours:["Horaires","Opening hours","Çalışma saatleri"],
@@ -357,6 +415,9 @@ const S={
  photosT:["En images","Gallery","Fotoğraflar"],c1:["La salle, côté pierre","The stone-walled dining room","Taş duvarlı salon"],c2:["L'entrée du restaurant","The entrance","Restoranın girişi"],c3:["La salle et sa fresque","The dining room and its mural","Salon ve duvar resmi"],
  contactT:["Nous trouver","Find us","Bize ulaşın"],contactP:["Sur place ou à emporter, on vous attend.","Eat in or take away, we look forward to seeing you.","Restoranda veya paket servis, sizi bekliyoruz."],
  xmas:["Joyeuses fêtes de fin d'année","Happy holidays","Mutlu yıllar"],
+ giftBtn:["Un cadeau pour vous","A gift for you","Size bir hediye"],giftT:["Joyeux Noël !","Merry Christmas!","Mutlu Noeller!"],
+ giftP:["Toute l'équipe du Boss Fort vous remercie pour votre fidélité et vous souhaite de très belles fêtes de fin d'année.","The whole Boss Fort team thanks you for your loyalty and wishes you a wonderful festive season.","Boss Fort ekibi sadakatiniz için teşekkür eder ve size mutlu bayramlar diler."],
+ giftOk:["Merci !","Thank you!","Teşekkürler!"],
  bon:["Bon appétit !","Enjoy your meal!","Afiyet olsun!"],
  closed:["Fermé","Closed","Kapalı"],openNow:["Ouvert maintenant · jusqu'à ","Open now · until ","Şu an açık · kapanış "],
  closedNow:["Fermé · ouvre ","Closed · opens ","Kapalı · açılış "],today:["aujourd'hui à ","today at ","bugün "],
@@ -396,7 +457,7 @@ function render(){
  const today=status();
  document.getElementById('hours').innerHTML=S.days[lg].map((n,i)=>'<div class="hrow'+(OPEN[i]?'':' closed')+(i===today?' today':'')+'"><b>'+n+'</b><span>'+(OPEN[i]?SL.map(s=>'<span class="sl">'+hh(s[0])+' – '+hh(s[1])+'</span>').join(''):S.closed[lg])+'</span></div>').join('');
  const c=document.getElementById('contact'),has=INFO.adresse||INFO.tel;c.hidden=!has;document.getElementById('navContact').hidden=!has;
- if(has)document.getElementById('cgrid').innerHTML=(INFO.adresse?'<a class="cbtn" href="'+(INFO.maps||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Le Boss Fort '+INFO.adresse))+'">'+S.route[lg]+'<small>'+INFO.adresse+'</small></a>':'')+(INFO.tel?'<a class="cbtn" href="tel:'+INFO.tel.replace(/\s/g,'')+'">'+S.call[lg]+'<small>'+INFO.tel+'</small></a>':'');
+ if(has)document.getElementById('cgrid').innerHTML=(INFO.adresse?'<a class="cbtn" href="'+(INFO.maps||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Le Boss Fort '+INFO.adresse))+'">'+S.route[lg]+'<small>'+INFO.adresse+'</small></a>':'')+(INFO.tel?'<a class="cbtn" href="tel:'+INFO.tel.replace(/\s/g,'')+'">'+S.call[lg]+'<small>'+INFO.tel+'</small></a>':'')+(INFO.insta?'<a class="cbtn ig" href="'+INFO.insta+'" target="_blank" rel="noopener"><span class="igr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>Instagram</span><small>'+INFO.instaNom+'</small></a>':'');
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lg=+b.dataset.l;try{localStorage.setItem('bf-lang',lg)}catch(e){}render()}));
 const gal=document.getElementById('gal'),step=()=>gal.querySelector('figure').offsetWidth+12;
@@ -405,6 +466,115 @@ document.getElementById('gn').addEventListener('click',()=>gal.scrollBy({left:st
 try{const s=localStorage.getItem('bf-lang'),nl=navigator.language||'fr';if(s!==null&&[0,1,2].includes(+s))lg=+s;else if(/^tr/i.test(nl))lg=2;else if(!/^fr/i.test(nl))lg=1}catch(e){}
 render();setInterval(status,60000);
 }
+
+{
+const g=document.getElementById('gift'),pop=document.getElementById('pop'),cf=document.getElementById('confetti');
+const burst=(x,y,n)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cols=['#e53935','#f6c344','#43a047','#c9a24a','#fff'];for(let k=0;k<n;k++){const i=document.createElement('i');const a=Math.random()*Math.PI*2,d=80+Math.random()*180;i.style.left=x+'px';i.style.top=y+'px';i.style.background=cols[k%5];i.style.setProperty('--x',Math.cos(a)*d+'px');i.style.setProperty('--y',Math.sin(a)*d+120+'px');i.style.setProperty('--r',(Math.random()*720-360)+'deg');cf.appendChild(i);setTimeout(()=>i.remove(),1700)}};
+g.addEventListener('click',()=>{g.classList.add('open');const b=g.getBoundingClientRect();burst(b.left+30,b.top+20,60);setTimeout(()=>{pop.hidden=false;document.getElementById('popX').focus()},350)});
+const close=()=>{pop.hidden=true;g.classList.remove('open')};
+document.getElementById('popX').addEventListener('click',()=>{const b=document.getElementById('popX').getBoundingClientRect();burst(b.left+b.width/2,b.top,40);close()});
+pop.addEventListener('click',e=>{if(e.target===pop)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const sa=document.getElementById('santa');sa.addEventListener('click',()=>{sa.classList.remove('hop');void sa.offsetWidth;sa.classList.add('hop');sa.classList.add('flex');clearTimeout(sa._ft);sa._ft=setTimeout(()=>sa.classList.remove('flex'),2600);const t=document.createElement('span');t.className='hoho';t.textContent='Ho ho ho !';sa.appendChild(t);setTimeout(()=>t.remove(),2600);const _l=document.documentElement.lang||'fr',_ba={fr:'Bon appétit !',en:'Enjoy your meal!',tr:'Afiyet olsun!'}[_l]||'Bon appétit !';setTimeout(()=>{if(t.isConnected)t.textContent=_ba},850);try{const ss=window.speechSynthesis;if(ss){ss.cancel();const u=new SpeechSynthesisUtterance('Ho ho ho ! '+_ba);u.lang={fr:'fr-FR',en:'en-GB',tr:'tr-TR'}[_l]||'fr-FR';u.pitch=.55;u.rate=.88;const v=ss.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));if(v)u.voice=v;ss.speak(u)}}catch(e){}const b=sa.getBoundingClientRect();burst(b.left+b.width/2,b.top+30,24)});
+}
+
+{
+const pages=[...document.querySelectorAll('#pages > .pg')];
+if(pages.length){
+document.documentElement.classList.add('js-pg');
+let cur=0;
+const navs=()=>document.querySelectorAll('.links a');
+const show=(i,anim)=>{if(i<0)return;const old=cur;pages.forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.remove('in-r','in-l')});
+ if(anim&&i!==old){void pages[i].offsetWidth;pages[i].classList.add(i>old?'in-r':'in-l')}cur=i;
+ navs().forEach(a=>{const t=document.querySelector(a.getAttribute('href'));a.classList.toggle('on',!!t&&pages[i].contains(t))})};
+const pageOf=el=>pages.findIndex(p=>p.contains(el));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');const t=id.length>1&&document.querySelector(id);if(!t)return;const i=pageOf(t);if(i<0||i===cur)return;
+ e.preventDefault();show(i,true);const top=pages[i].id==='pg-accueil'?0:Math.max(0,pages[i].getBoundingClientRect().top+scrollY-(document.querySelector('.top')?.offsetHeight||0));
+ if(pages[i].id==='pg-accueil'){scrollTo({top:0,behavior:'instant'});return}if(t.id&&t.id.startsWith('m-'))setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),60);else scrollTo({top:pages[i].id==='pg-accueil'?0:top-0,behavior:'instant'})});
+document.querySelector('.brand')?.addEventListener('click',e=>{e.preventDefault();show(0,true);scrollTo({top:0})});
+const goTo=i=>{if(i<0||i>=pages.length||i===cur)return;show(i,true);scrollTo({top:i===0?0:Math.max(0,pages[i].getBoundingClientRect().top+scrollY-(document.querySelector('.top')?.offsetHeight||0)),behavior:'instant'})};
+let sx=0,sy=0,lock=null,tracking=false;
+const noSwipe=el=>el.closest('.cats,.lang,.pop,input,textarea,button');
+document.getElementById('pages').addEventListener('touchstart',e=>{if(e.touches.length!==1||noSwipe(e.target)){tracking=false;return}tracking=true;lock=null;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.getElementById('pages').addEventListener('touchmove',e=>{if(!tracking)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+ if(lock===null&&(Math.abs(dx)>12||Math.abs(dy)>12))lock=Math.abs(dx)>Math.abs(dy)*1.4?'x':'y';
+ if(lock==='x'){const edge=(dx>0&&cur===0)||(dx<0&&cur===pages.length-1);const p=pages[cur];p.classList.add('drag');p.style.transform='translateX('+(edge?dx*.2:dx*.6)+'px)';p.style.opacity=1-Math.min(.35,Math.abs(dx)/900)}},{passive:true});
+document.getElementById('pages').addEventListener('touchend',e=>{if(!tracking)return;tracking=false;const p=pages[cur];const dx=(e.changedTouches[0]?.clientX||sx)-sx;
+ p.classList.remove('drag');if(lock!=='x'){p.style.transform='';p.style.opacity='';return}
+ if(Math.abs(dx)>70&&((dx<0&&cur<pages.length-1)||(dx>0&&cur>0))){p.style.transform='';p.style.opacity='';goTo(cur+(dx<0?1:-1));hint(false)}
+ else{p.classList.add('back');p.style.transform='';p.style.opacity='';setTimeout(()=>p.classList.remove('back'),320)}});
+const hw=document.getElementById('swhint');const hint=v=>hw.classList.toggle('on',v);
+if(matchMedia('(pointer:coarse)').matches){setTimeout(()=>hint(true),1500);setTimeout(()=>hint(false),6000)}
+const h=location.hash&&document.querySelector(location.hash);show(h?Math.max(0,pageOf(h)):0,false);
+}
+}
+
+
+{
+const g=document.getElementById('garland');
+if(g){let nd='';const r=(a,b)=>a+Math.random()*(b-a);
+for(let t=0;t<=1.0001;t+=1/34){const x=132*t,y=3+26*Math.sin(Math.PI*t);for(let k=0;k<5;k++){const ang=r(0,Math.PI*2),len=r(7,12);nd+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(Math.cos(ang)*len).toFixed(1)+' '+(Math.sin(ang)*len*.7).toFixed(1)+'" stroke="'+(k%2?'#2f5d3a':'#3f7a4c')+'" stroke-width="2.2" stroke-linecap="round"/>'}}
+const balls=[['#c62828','#ff6b5e'],['#c9a24a','#ffe39a'],['#2f5d3a','#6fbf86']];
+const build=()=>{const n=Math.ceil(g.clientWidth/132)+1;let h='';for(let i=0;i<n;i++){const b=balls[i%3];const lights=[.18,.38,.62,.82].map((t,k)=>{const x=132*t,y=3+26*Math.sin(Math.PI*t)+4;return '<circle class="bl" cx="'+x+'" cy="'+y+'" r="3.2" fill="#ffd77a" style="animation-delay:'+((i*4+k)%7*.3).toFixed(1)+'s;filter:drop-shadow(0 0 4px #ffcf5c)"/>'}).join('');
+ h+='<svg viewBox="0 0 132 58"><defs><radialGradient id="gb'+i+'" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="'+b[1]+'"/><stop offset="1" stop-color="'+b[0]+'"/></radialGradient></defs><path d="M0 3Q66 58 132 3" fill="none" stroke="#24442c" stroke-width="3"/>'+nd+'<g class="bb" style="animation-delay:-'+(i*.7).toFixed(1)+'s"><path d="M66 31v6" stroke="#a8772a" stroke-width="1.5"/><rect x="62.5" y="36" width="7" height="4" rx="1" fill="#c9a24a"/><circle cx="66" cy="47" r="9" fill="url(#gb'+i+')"/><ellipse cx="62.5" cy="43.5" rx="2.4" ry="1.6" fill="#fff" opacity=".7"/></g>'+lights+'</svg>'}g.innerHTML=h};
+build();addEventListener('resize',build);}
+}
+
+{
+const b=document.getElementById('mus');let ctx,master,on=false,timer,next=0,idx=0;
+const N={C3:130.81,G2:98,F2:87.31,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,C5:523.25,D5:587.33,E5:659.25};
+// Jingle Bells (James Lord Pierpont, 1857, domaine public) : [note, temps]
+const A=[['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4],['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',1],['E4',.5],['E4',.5]];
+const M=[...A,['E4',1],['D4',1],['D4',1],['E4',1],['D4',2],['G4',2],...A,['G4',1],['G4',1],['F4',1],['D4',1],['C4',4]];
+const BEAT=.3;
+const bell=(f,t,d,v)=>{[[1,1],[2,.32],[3.01,.12]].forEach(([m,g])=>{const o=ctx.createOscillator(),e=ctx.createGain();o.type='sine';o.frequency.value=f*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*g,t+.01);e.gain.exponentialRampToValueAtTime(.0005,t+Math.max(.5,d*1.6));o.connect(e).connect(master);o.start(t);o.stop(t+Math.max(.6,d*1.7))})};
+const bass=(f,t,d)=>{const o=ctx.createOscillator(),e=ctx.createGain();o.type='triangle';o.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.09,t+.02);e.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(e).connect(master);o.start(t);o.stop(t+d+.05)};
+let noise;const jingle=t=>{if(!noise){noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const c=noise.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,3)}
+ const s=ctx.createBufferSource(),h=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;h.type='highpass';h.frequency.value=7000;g.gain.value=.05;s.connect(h).connect(g).connect(master);s.start(t)};
+let beat=0;
+const sched=()=>{while(next<ctx.currentTime+.6){const [n,d]=M[idx];bell(N[n],next,d*BEAT,.22);
+ const bar=Math.floor(beat/4)%8;if(beat%2===0){bass([N.C3,N.C3,N.F2,N.C3,N.C3,N.C3,N.G2,N.C3][bar],next,BEAT*2)}
+ if(beat%1===0)jingle(next);next+=d*BEAT;beat+=d;idx=(idx+1)%M.length;if(idx===0){next+=BEAT*2;beat=0}}timer=setTimeout(sched,120)};
+b.addEventListener('click',()=>{on=!on;b.setAttribute('aria-pressed',on);
+ if(on){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(!master){master=ctx.createGain();master.gain.value=.6;master.connect(ctx.destination)}ctx.resume();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.6,ctx.currentTime,.05);next=ctx.currentTime+.1;idx=0;beat=0;sched()}
+ else{clearTimeout(timer);master&&master.gain.setTargetAtTime(0,ctx.currentTime,.08)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)b.click()});
+}
 </script>
+<style>
+.garland{position:relative;height:58px;margin-top:-4px;margin-bottom:-56px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));display:flex;overflow:hidden;pointer-events:none;z-index:2;background:transparent}
+.garland svg{flex:0 0 auto;width:132px;height:58px;overflow:visible}
+.garland .bl{animation:tw 2.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.garland .bb{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes blink{0%,100%{opacity:1;filter:brightness(1.2)}50%{opacity:.35;box-shadow:none;filter:brightness(.8)}}
+.snow i{animation-name:fall,sway!important;animation-timing-function:linear,ease-in-out!important;animation-iteration-count:infinite!important;color:#fff!important;text-shadow:0 0 3px rgba(168,119,42,.9),0 0 1px #a8772a!important}
+@keyframes sway{50%{margin-left:18px}}
+.gift{position:fixed;right:14px;bottom:14px;z-index:45;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:2px solid #a8772a;background:#fffaf0;color:#2a1d12;font:600 15px "Fira Sans",sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer;animation:jiggle 3s ease-in-out infinite}
+.gift svg{width:42px;height:42px;overflow:visible}
+@media(max-width:600px){.gift{padding:7px;bottom:16px;right:12px}.gift span{display:none}.gift svg{width:44px;height:44px}}.gift .lid{transform-origin:32px 30px;transition:transform .5s}
+.gift.open .lid{transform:translate(-6px,-14px) rotate(-25deg)}
+@keyframes jiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}92%{transform:rotate(8deg)}95%{transform:rotate(-5deg)}}
+.pop{position:fixed;inset:0;z-index:60;background:rgba(42,29,18,.55);display:grid;place-items:center;padding:20px}
+.pop[hidden]{display:none}
+.pop .card{background:#fbf6ec;border:2px solid #a8772a;box-shadow:inset 0 0 0 5px #fbf6ec,inset 0 0 0 6.5px #2f5d3a,0 20px 50px rgba(0,0,0,.35);border-radius:16px;max-width:360px;text-align:center;padding:26px 24px 22px;animation:popin .45s cubic-bezier(.2,1.4,.4,1)}
+.pop .burst{font-size:54px;line-height:1;animation:spin 1s ease-out}
+.pop h3{font:700 30px Cardo,serif;color:#9b2d24;margin:8px 0 6px}
+.pop p{margin:0 0 16px;color:#4a3a2a}
+.pop button{font:700 16px "Fira Sans",sans-serif;background:#2f5d3a;color:#fff;border:0;border-radius:999px;padding:12px 26px;cursor:pointer}
+@keyframes popin{from{transform:scale(.6);opacity:0}}@keyframes spin{from{transform:rotate(-180deg) scale(.2)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.confetti i{position:absolute;width:8px;height:12px;border-radius:2px;animation:conf 1.6s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.santa{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none}.santa *{-webkit-tap-highlight-color:transparent}.gift{-webkit-tap-highlight-color:transparent}.santa.hop svg{animation:hop .6s ease}
+.santa .flexa{display:none}.santa.flex .flexa{display:inline}.santa.flex .arm,.santa.flex .la{display:none}
+.santa .fl,.santa .fr{transform-box:view-box;animation:pump .38s ease-in-out infinite alternate}.santa .fl{transform-origin:38px 82px}.santa .fr{transform-origin:82px 82px;animation-delay:.19s}
+@keyframes pump{from{transform:rotate(0)}to{transform:rotate(-6deg) translateY(-2px)}}.santa .fr{animation-name:pumpr}@keyframes pumpr{from{transform:rotate(0)}to{transform:rotate(6deg) translateY(-2px)}}
+.santa .bi{transform-box:fill-box;transform-origin:center;animation:bulge .38s ease-in-out infinite alternate}@keyframes bulge{to{transform:scale(1.35)}}
+
+@keyframes hop{30%{transform:translateY(-16px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.hoho{position:absolute;left:50%;transform:translate(10px,-6px);background:#fff;border:2px solid #c62828;color:#c62828;font:700 15px "Fira Sans",sans-serif;padding:4px 10px;border-radius:12px;white-space:nowrap;animation:popin .3s ease}
+@media (prefers-reduced-motion:reduce){.garland .bl,.garland .bb,.gift,.pop .card,.pop .burst,.confetti i{animation:none!important}}
+</style>
 </body>
 </html>
