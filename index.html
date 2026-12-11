@@ -133,6 +133,15 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .tiles{height:34px;background:conic-gradient(var(--green) 25%,var(--mus) 0 50%,var(--green) 0 75%,var(--mus) 0) 0 0/34px 34px}
 .vine{height:16px;background:#f3e8d4;border-block:3px solid var(--green);background-image:radial-gradient(circle at 50% 100%,transparent 6px,#9b2d24 6px 8px,transparent 8px),radial-gradient(circle at 50% 0,transparent 6px,#9b2d24 6px 8px,transparent 8px);background-size:28px 16px;background-position:0 -8px,14px 8px}
 </style>
+<style>
+.mq{overflow:hidden;background:#c62828;color:#fff;border-block:3px solid #e2b23a;padding:12px 0;font:700 19px/1.2 "Fira Sans",sans-serif;letter-spacing:.02em}
+.mq .tr{display:flex;width:max-content;animation:mq 22s linear infinite}
+.mq .tr>div{display:flex;flex:none}
+.mq span{white-space:nowrap;padding:0 18px}.mq i{font-style:normal;color:#ffd76a}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq .tr{animation:none}}
+</style>
+<div class="mq" role="note"><div class="tr"><div><span data-t="opn">Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027</span><i aria-hidden="true">★</i><span data-t="opn">Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027</span><i aria-hidden="true">★</i><span data-t="opn">Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027</span><i aria-hidden="true">★</i><span data-t="opn">Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027</span><i aria-hidden="true">★</i></div><div aria-hidden="true"><span data-t="opn">Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027</span><i aria-hidden="true">★</i><span data-t="opn">Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027</span><i aria-hidden="true">★</i><span data-t="opn">Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027</span><i aria-hidden="true">★</i><span data-t="opn">Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027</span><i aria-hidden="true">★</i></div></div></div>
 <div class="tiles" aria-hidden="true"></div><div class="vine" aria-hidden="true"></div>
 
 <style>
@@ -438,7 +447,7 @@ const S={
  hoursT:["Horaires","Opening hours","Çalışma saatleri"],hoursP:["Du mercredi au dimanche, le midi et le soir.","Wednesday to Sunday, lunch and dinner.","Çarşambadan pazara, öğle ve akşam."],
  photosT:["En images","Gallery","Fotoğraflar"],c1:["La salle, côté pierre","The stone-walled dining room","Taş duvarlı salon"],c2:["L'entrée du restaurant","The entrance","Restoranın girişi"],c3:["La salle et sa fresque","The dining room and its mural","Salon ve duvar resmi"],
  contactT:["Nous trouver","Find us","Bize ulaşın"],contactP:["Sur place ou à emporter, on vous attend.","Eat in or take away, we look forward to seeing you.","Restoranda veya paket servis, sizi bekliyoruz."],
- xmas:["Joyeuses fêtes de fin d'année","Happy holidays","Mutlu yıllar"],
+ xmas:["Joyeuses fêtes de fin d'année","Happy holidays","Mutlu yıllar"],opn:["Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027","Open on 24, 25 and 31 December and 1 January 2027","24, 25 ve 31 Aralık ile 1 Ocak 2027\u2019de açığız"],
  giftBtn:["Un cadeau pour vous","A gift for you","Size bir hediye"],giftT:["Joyeux Noël !","Merry Christmas!","Mutlu Noeller!"],
  giftP:["Toute l'équipe du Boss Fort vous remercie pour votre fidélité et vous souhaite de très belles fêtes de fin d'année.","The whole Boss Fort team thanks you for your loyalty and wishes you a wonderful festive season.","Boss Fort ekibi sadakatiniz için teşekkür eder ve size mutlu bayramlar diler."],
  giftOk:["Merci !","Thank you!","Teşekkürler!"],
