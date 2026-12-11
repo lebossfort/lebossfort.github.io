@@ -246,7 +246,7 @@ const pr=v=>fmt[lg].format(v);
 const OUT=[];
 const SOLD=["Épuisé","Sold out","Tükendi"];
 // Photos des plats (nom français exact -> fichier dans /menu/photos)
-const PH={};
+const PH={"Assiette escalope de poulet grillé":"escalope","Assiette Kebab":"kebab","Plat terre cuite Köfte":"terrecuite","Plat terre cuite Tavuk":"terrecuite","Assiette du Boss":"boss","Beyti Tavuk":"beyti","Salade César":"cesar","Baklava (fait maison)":"baklava","Künefe":"kunefe","Assiette Iskender":"iskender","Assiette grillade mixte":"mixte"};
 const row=(n,p,d)=>{const k0=Array.isArray(n)?n[0]:n,ph=PH[k0];if(ph)return '<div class="it ph"><button type="button" class="th" data-ph="'+ph+'" data-n="'+L(n).replace(/"/g,'&quot;')+'" aria-label="Photo"><img src="photos/'+ph+'-mini.jpg" alt="" loading="lazy"></button><div>'+row0(n,p,d)+'</div></div>';return row0(n,p,d)};
 const row0=(n,p,d)=>{const dd=d?L(d):'',o=OUT.includes(Array.isArray(n)?n[0]:n);return '<div class="it'+(o?' out':'')+'"><div class="r"><span class="n">'+L(n)+'</span>'+(o?'<span class="tag">'+SOLD[lg]+'</span>':'')+'<span class="dot"></span><span class="p">'+pr(p)+'</span></div>'+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'};
 const chips=a=>'<div class="chips">'+a.map(x=>'<span>'+L(x)+'</span>').join('')+'</div>';
