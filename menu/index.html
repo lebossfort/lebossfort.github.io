@@ -135,7 +135,7 @@ h3{font:600 14px "Fira Sans",sans-serif;color:var(--gold);margin:14px 0 4px;lett
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chips span{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:15px}
 .it.out .n,.it.out .p{text-decoration:line-through;opacity:.5}.it.out .d{opacity:.5}
-.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:5px;background:#8e2a22;color:#fff;font-size:13px;font-weight:700;text-decoration:none;vertical-align:2px;white-space:nowrap}
+.so{margin-top:5px}.tag{display:inline-block;margin-left:0;padding:1px 8px;border-radius:5px;background:#8e2a22;color:#fff;font-size:13px;font-weight:700;text-decoration:none;vertical-align:2px;white-space:nowrap}
 .it.ph{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
 .th{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);cursor:zoom-in;padding:0;background:none;display:block}
 .th img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
@@ -251,7 +251,7 @@ const SOLD=["Épuisé","Sold out","Tükendi"];
 // Photos des plats (nom français exact -> fichier dans /menu/photos)
 const PH={"Tiramisu du moment":"tiramisu","Assiette escalope de poulet grillé":"escalope","Assiette Kebab":"kebab","Plat terre cuite Köfte":"terrecuite","Plat terre cuite Tavuk":"terrecuite","Assiette du Boss":"boss","Beyti Tavuk":"beyti","Salade César":"cesar","Baklava":"baklava","Künefe":"kunefe","Assiette Iskender":"iskender","Assiette grillade mixte":"mixte"};
 const row=(n,p,d)=>{const k0=Array.isArray(n)?n[0]:n,ph=PH[k0];if(ph)return '<div class="it ph"><button type="button" class="th" data-ph="'+ph+'" data-n="'+L(n).replace(/"/g,'&quot;')+'" aria-label="Photo"><img src="photos/'+ph+'-mini.jpg" alt="" loading="lazy"></button><div>'+row0(n,p,d)+'</div></div>';return row0(n,p,d)};
-const row0=(n,p,d)=>{const dd=d?L(d):'',o=OUT.includes(Array.isArray(n)?n[0]:n);return '<div class="it'+(o?' out':'')+'"><div class="r"><span class="n">'+L(n)+'</span>'+(o?'<span class="tag">'+SOLD[lg]+'</span>':'')+'<span class="dot"></span><span class="p">'+pr(p)+'</span></div>'+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'};
+const row0=(n,p,d)=>{const dd=d?L(d):'',o=OUT.includes(Array.isArray(n)?n[0]:n);return '<div class="it'+(o?' out':'')+'"><div class="r"><span class="n">'+L(n)+'</span>'+'<span class="dot"></span><span class="p">'+pr(p)+'</span></div>'+(o?'<div class="so"><span class="tag">'+SOLD[lg]+'</span></div>':'')+''+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'};
 const chips=a=>'<div class="chips">'+a.map(x=>'<span>'+L(x)+'</span>').join('')+'</div>';
 function render(){
  document.documentElement.lang=['fr','en','tr'][lg];
