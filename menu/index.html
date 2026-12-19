@@ -245,13 +245,14 @@ const TR={
 const L=x=>{if(Array.isArray(x)&&x[lg])return x[lg];const f=Array.isArray(x)?x[0]:x;return lg===2?(TR[f]??f):f};
 const fmt=[new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}),new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR'}),new Intl.NumberFormat('tr-TR',{style:'currency',currency:'EUR'})];
 const pr=v=>fmt[lg].format(v);
-// Plats épuisés aujourd'hui : mettre le nom français exact
-const OUT=[];
+// Plats épuisés aujourd'hui : mettre le nom français exact (pour une taille dans un groupe : "Groupe | Taille")
+const OUT=["Vin rouge · Côte du Rhône Prieuré de St-Julien | Bouteille 75 cl"];
 const SOLD=["Épuisé","Sold out","Tükendi"];
 // Photos des plats (nom français exact -> fichier dans /menu/photos)
 const PH={"Tiramisu du moment":"tiramisu","Assiette escalope de poulet grillé":"escalope","Assiette Kebab":"kebab","Plat terre cuite Köfte":"terrecuite","Plat terre cuite Tavuk":"terrecuite","Assiette du Boss":"boss","Beyti Tavuk":"beyti","Salade César":"cesar","Baklava":"baklava","Künefe":"kunefe","Assiette Iskender":"iskender","Assiette grillade mixte":"mixte"};
-const row=(n,p,d)=>{const k0=Array.isArray(n)?n[0]:n,ph=PH[k0];if(ph)return '<div class="it ph"><button type="button" class="th" data-ph="'+ph+'" data-n="'+L(n).replace(/"/g,'&quot;')+'" aria-label="Photo"><img src="photos/'+ph+'-mini.jpg" alt="" loading="lazy"></button><div>'+row0(n,p,d)+'</div></div>';return row0(n,p,d)};
-const row0=(n,p,d)=>{const dd=d?L(d):'',o=OUT.includes(Array.isArray(n)?n[0]:n);return '<div class="it'+(o?' out':'')+'"><div class="r"><span class="n">'+L(n)+'</span>'+'<span class="dot"></span><span class="p">'+pr(p)+'</span></div>'+(o?'<div class="so"><span class="tag">'+SOLD[lg]+'</span></div>':'')+''+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'};
+const K0=x=>Array.isArray(x)?x[0]:x;
+const row=(n,p,d,gk)=>{const k0=Array.isArray(n)?n[0]:n,ph=PH[k0];if(ph)return '<div class="it ph"><button type="button" class="th" data-ph="'+ph+'" data-n="'+L(n).replace(/"/g,'&quot;')+'" aria-label="Photo"><img src="photos/'+ph+'-mini.jpg" alt="" loading="lazy"></button><div>'+row0(n,p,d,gk)+'</div></div>';return row0(n,p,d,gk)};
+const row0=(n,p,d,gk)=>{const dd=d?L(d):'',o=OUT.includes(Array.isArray(n)?n[0]:n)||(gk&&OUT.includes(gk));return '<div class="it'+(o?' out':'')+'"><div class="r"><span class="n">'+L(n)+'</span>'+'<span class="dot"></span><span class="p">'+pr(p)+'</span></div>'+(o?'<div class="so"><span class="tag">'+SOLD[lg]+'</span></div>':'')+''+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'};
 const chips=a=>'<div class="chips">'+a.map(x=>'<span>'+L(x)+'</span>').join('')+'</div>';
 function render(){
  document.documentElement.lang=['fr','en','tr'][lg];
@@ -260,7 +261,7 @@ function render(){
   +(s.cans?'<h3 style="text-align:center">'+L(s.cans[0])+'</h3><div class="big">'+pr(s.cans[1])+'</div>'+chips(s.cans[2]):'')
   +(s.chips?chips(s.chips):'')
   +(s.i||[]).map(x=>row(x[0],x[1],x[2])).join('')
-  +(s.groups||[]).map(g=>'<h3>'+L(g[0])+'</h3>'+g[1].map(x=>row(x[0],x[1])).join('')).join('')
+  +(s.groups||[]).map(g=>'<h3>'+L(g[0])+'</h3>'+g[1].map(x=>row(x[0],x[1],undefined,K0(g[0])+' | '+K0(x[0]))).join('')).join('')
   +(s.after?L(s.after):'')+'</section>').join('');
  document.getElementById('nav').innerHTML=M.map(s=>'<a href="#'+s.id+'">'+L(s.nv)+'</a>').join('');
  for(const k in UI)document.getElementById(k).textContent=L(UI[k]);
