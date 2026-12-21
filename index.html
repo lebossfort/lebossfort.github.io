@@ -311,10 +311,13 @@ section.hero::after{z-index:2}section.hero>.in{z-index:3}section.hero>.hdots{z-i
 .cgrid{display:flex;gap:12px;flex-wrap:wrap}
 .cbtn.ig{background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)}.cbtn.ig .igr{display:flex;align-items:center;gap:8px}.cbtn.ig svg{width:22px;height:22px}.cbtn.ig small{color:#fff;opacity:.9}
 .cbtn{display:inline-flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 20px;border-radius:12px;background:var(--gold);color:#fff;text-decoration:none;font-weight:700}
-.cmap{margin-top:18px;border:1.5px solid var(--gold);border-radius:16px;overflow:hidden;background:#fff}
-.cmap iframe{display:block;width:100%;height:280px;border:0}
-.cmapb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;font-weight:600;color:var(--ink)}
-.cmapb a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;text-decoration:none}
+.cmap{margin-top:18px;border:1.5px solid var(--gold);border-radius:18px;background:#fbf4e6;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;padding:18px}
+.cpin{flex:none;width:34px;height:46px;display:flex;align-items:center;justify-content:center}
+.caddr{flex:1 1 160px;display:flex;flex-direction:column;line-height:1.25;color:var(--ink)}
+.caddr small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.caddr strong{font:700 21px/1.2 Cardo,serif;margin-top:2px}.caddr span{color:var(--soft)}
+.cgo{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+@media(min-width:620px){.cgo{flex:0 0 auto;padding:0 26px}}
 .cbtn small{font-weight:400;color:#fbf1df}
 </style>
 </div><div class="pg" id="pg-contact">
@@ -323,8 +326,9 @@ section.hero::after{z-index:2}section.hero>.in{z-index:3}section.hero>.hdots{z-i
   <p class="lead" data-t="contactP">Sur place ou à emporter, on vous attend.</p>
   <div class="cgrid" id="cgrid"></div>
   <div class="cmap">
-    <iframe title="Carte : Le Boss Fort, 266 quai Lamartine, Mâcon" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=4.8263%2C46.3005%2C4.8403%2C46.3065&amp;layer=mapnik&amp;marker=46.30353%2C4.83333"></iframe>
-    <div class="cmapb"><span data-t="mapAddr">266 quai Lamartine · 71000 Mâcon</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Le%20Boss%20Fort%20266%20Quai%20Lamartine%20M%C3%A2con&amp;destination_place_id=ChIJd9hp5nlv80cRaAP_0KBfuB8" target="_blank" rel="noopener" data-t="route">Itinéraire</a></div>
+    <div class="cpin" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#a8772a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+    <div class="caddr"><small data-t="addrT">Notre adresse</small><strong>266 quai Lamartine</strong><span>71000 Mâcon</span></div>
+    <a class="cgo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Le%20Boss%20Fort%20266%20Quai%20Lamartine%20M%C3%A2con&amp;destination_place_id=ChIJd9hp5nlv80cRaAP_0KBfuB8" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span data-t="route">Itinéraire</span></a>
   </div>
 </div></section>
 
@@ -460,7 +464,7 @@ const S={
  menuP:["Touchez une catégorie pour y aller directement.","Tap a category to jump straight to it.","Doğrudan gitmek için bir kategoriye dokunun."],
  hoursT:["Horaires","Opening hours","Çalışma saatleri"],hoursP:["Du mercredi au dimanche, le midi et le soir.","Wednesday to Sunday, lunch and dinner.","Çarşambadan pazara, öğle ve akşam."],
  photosT:["En images","Gallery","Fotoğraflar"],c1:["La salle, côté pierre","The stone-walled dining room","Taş duvarlı salon"],c2:["L'entrée du restaurant","The entrance","Restoranın girişi"],c3:["La salle et sa fresque","The dining room and its mural","Salon ve duvar resmi"],
- contactT:["Nous trouver","Find us","Bize ulaşın"],contactP:["Sur place ou à emporter, on vous attend.","Eat in or take away, we look forward to seeing you.","Restoranda veya paket servis, sizi bekliyoruz."],mapAddr:["266 quai Lamartine · 71000 Mâcon","266 quai Lamartine · 71000 Mâcon, France","266 quai Lamartine · 71000 Mâcon, Fransa"],
+ contactT:["Nous trouver","Find us","Bize ulaşın"],contactP:["Sur place ou à emporter, on vous attend.","Eat in or take away, we look forward to seeing you.","Restoranda veya paket servis, sizi bekliyoruz."],addrT:["Notre adresse","Our address","Adresimiz"],mapAddr:["266 quai Lamartine · 71000 Mâcon","266 quai Lamartine · 71000 Mâcon, France","266 quai Lamartine · 71000 Mâcon, Fransa"],
  xmas:["Joyeuses fêtes de fin d'année","Happy holidays","Mutlu yıllar"],opn:["Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027","Open on 24, 25 and 31 December and 1 January 2027","24, 25 ve 31 Aralık ile 1 Ocak 2027\u2019de açığız"],
  giftBtn:["Un cadeau pour vous","A gift for you","Size bir hediye"],giftT:["Joyeux Noël !","Merry Christmas!","Mutlu Noeller!"],
  giftP:["Toute l'équipe du Boss Fort vous remercie pour votre fidélité et vous souhaite de très belles fêtes de fin d'année.","The whole Boss Fort team thanks you for your loyalty and wishes you a wonderful festive season.","Boss Fort ekibi sadakatiniz için teşekkür eder ve size mutlu bayramlar diler."],
