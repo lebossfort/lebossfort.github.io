@@ -311,6 +311,10 @@ section.hero::after{z-index:2}section.hero>.in{z-index:3}section.hero>.hdots{z-i
 .cgrid{display:flex;gap:12px;flex-wrap:wrap}
 .cbtn.ig{background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)}.cbtn.ig .igr{display:flex;align-items:center;gap:8px}.cbtn.ig svg{width:22px;height:22px}.cbtn.ig small{color:#fff;opacity:.9}
 .cbtn{display:inline-flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 20px;border-radius:12px;background:var(--gold);color:#fff;text-decoration:none;font-weight:700}
+.cmap{margin-top:18px;border:1.5px solid var(--gold);border-radius:16px;overflow:hidden;background:#fff}
+.cmap iframe{display:block;width:100%;height:280px;border:0}
+.cmapb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;font-weight:600;color:var(--ink)}
+.cmapb a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;text-decoration:none}
 .cbtn small{font-weight:400;color:#fbf1df}
 </style>
 </div><div class="pg" id="pg-contact">
@@ -318,6 +322,10 @@ section.hero::after{z-index:2}section.hero>.in{z-index:3}section.hero>.hdots{z-i
   <h2 data-t="contactT">Nous trouver</h2>
   <p class="lead" data-t="contactP">Sur place ou à emporter, on vous attend.</p>
   <div class="cgrid" id="cgrid"></div>
+  <div class="cmap">
+    <iframe title="Carte : Le Boss Fort, 266 quai Lamartine, Mâcon" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=4.8263%2C46.3005%2C4.8403%2C46.3065&amp;layer=mapnik&amp;marker=46.30353%2C4.83333"></iframe>
+    <div class="cmapb"><span data-t="mapAddr">266 quai Lamartine · 71000 Mâcon</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Le%20Boss%20Fort%20266%20Quai%20Lamartine%20M%C3%A2con&amp;destination_place_id=ChIJd9hp5nlv80cRaAP_0KBfuB8" target="_blank" rel="noopener" data-t="route">Itinéraire</a></div>
+  </div>
 </div></section>
 
 <style>
@@ -431,7 +439,7 @@ const TR={
 "Touchez une catégorie pour y aller directement.":"Doğrudan gitmek için bir kategoriye dokunun.","Bon appétit !":"Afiyet olsun!","Prix en euros, service compris.":"Fiyatlar euro cinsindendir, servis dahildir."};
 
 // Coordonnées : à remplir quand on les a (la section Contact s'affiche toute seule)
-const INFO={adresse:"",tel:"03 85 30 77 29",maps:"",insta:"https://www.instagram.com/lebossfort71/",instaNom:"@lebossfort71"};
+const INFO={adresse:"",tel:"03 85 30 77 29",maps:"https://www.google.com/maps/dir/?api=1&destination=Le%20Boss%20Fort%20266%20Quai%20Lamartine%20M%C3%A2con&destination_place_id=ChIJd9hp5nlv80cRaAP_0KBfuB8",insta:"https://www.instagram.com/lebossfort71/",instaNom:"@lebossfort71"};
 const OUT=[];
 const S={
  stKick:["Notre spécialité","Our speciality","Spesiyalimiz"],stDish:["Assiette Kebab","Kebab plate","Döner tabağı"],
@@ -452,7 +460,7 @@ const S={
  menuP:["Touchez une catégorie pour y aller directement.","Tap a category to jump straight to it.","Doğrudan gitmek için bir kategoriye dokunun."],
  hoursT:["Horaires","Opening hours","Çalışma saatleri"],hoursP:["Du mercredi au dimanche, le midi et le soir.","Wednesday to Sunday, lunch and dinner.","Çarşambadan pazara, öğle ve akşam."],
  photosT:["En images","Gallery","Fotoğraflar"],c1:["La salle, côté pierre","The stone-walled dining room","Taş duvarlı salon"],c2:["L'entrée du restaurant","The entrance","Restoranın girişi"],c3:["La salle et sa fresque","The dining room and its mural","Salon ve duvar resmi"],
- contactT:["Nous trouver","Find us","Bize ulaşın"],contactP:["Sur place ou à emporter, on vous attend.","Eat in or take away, we look forward to seeing you.","Restoranda veya paket servis, sizi bekliyoruz."],
+ contactT:["Nous trouver","Find us","Bize ulaşın"],contactP:["Sur place ou à emporter, on vous attend.","Eat in or take away, we look forward to seeing you.","Restoranda veya paket servis, sizi bekliyoruz."],mapAddr:["266 quai Lamartine · 71000 Mâcon","266 quai Lamartine · 71000 Mâcon, France","266 quai Lamartine · 71000 Mâcon, Fransa"],
  xmas:["Joyeuses fêtes de fin d'année","Happy holidays","Mutlu yıllar"],opn:["Ouvert les 24, 25 et 31 décembre et le 1er janvier 2027","Open on 24, 25 and 31 December and 1 January 2027","24, 25 ve 31 Aralık ile 1 Ocak 2027\u2019de açığız"],
  giftBtn:["Un cadeau pour vous","A gift for you","Size bir hediye"],giftT:["Joyeux Noël !","Merry Christmas!","Mutlu Noeller!"],
  giftP:["Toute l'équipe du Boss Fort vous remercie pour votre fidélité et vous souhaite de très belles fêtes de fin d'année.","The whole Boss Fort team thanks you for your loyalty and wishes you a wonderful festive season.","Boss Fort ekibi sadakatiniz için teşekkür eder ve size mutlu bayramlar diler."],
