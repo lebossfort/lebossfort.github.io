@@ -21,6 +21,7 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 :root{color-scheme:only light}
+.note .ko{opacity:.55}.note .kot{color:#c62828;font-weight:700;font-size:.82em;text-transform:uppercase;letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -192,9 +193,9 @@ const M=[
   [["Café Liégeois","Café Liégeois (iced coffee sundae)"],8.5,["1 boule café, 2 boules vanille, coulis de chocolat, crème fouettée","1 scoop of coffee, 2 scoops of vanilla, chocolate sauce, whipped cream"]],
   [["1 boule","1 scoop"],2.5],[["2 boules","2 scoops"],4.5],[["3 boules","3 scoops"],6]],
   after:[
-   '<p class="note"><b>Crèmes glacées :</b> vanille, chocolat, fraise, caramel beurre salé, café, pistache.<br><b>Sorbets :</b> citron, fruit de la passion.<br>Suppléments : Chantilly 1,50 € · coulis de fruit 0,50 €</p>',
-   '<p class="note"><b>Ice cream flavours:</b> vanilla, chocolate, strawberry, salted butter caramel, coffee, pistachio.<br><b>Sorbets:</b> lemon, passion fruit.<br>Extras: whipped cream €1.50 · fruit sauce €0.50</p>',
-   '<p class="note"><b>Dondurma çeşitleri:</b> vanilya, çikolata, çilek, tuzlu karamel, kahve, fıstık.<br><b>Sorbeler:</b> limon, çarkıfelek meyvesi.<br>Ekstralar: krem şanti 1,50 € · meyve sosu 0,50 €</p>']},
+   '<p class="note"><b>Crèmes glacées :</b> vanille, chocolat, <s class="ko">fraise</s> <span class="kot">épuisé</span>, caramel beurre salé, café, pistache.<br><b>Sorbets :</b> <s class="ko">citron</s> <span class="kot">épuisé</span>, fruit de la passion.<br>Suppléments : Chantilly 1,50 € · coulis de fruit 0,50 €</p>',
+   '<p class="note"><b>Ice cream flavours:</b> vanilla, chocolate, <s class="ko">strawberry</s> <span class="kot">sold out</span>, salted butter caramel, coffee, pistachio.<br><b>Sorbets:</b> <s class="ko">lemon</s> <span class="kot">sold out</span>, passion fruit.<br>Extras: whipped cream €1.50 · fruit sauce €0.50</p>',
+   '<p class="note"><b>Dondurma çeşitleri:</b> vanilya, çikolata, <s class="ko">çilek</s> <span class="kot">tükendi</span>, tuzlu karamel, kahve, fıstık.<br><b>Sorbeler:</b> <s class="ko">limon</s> <span class="kot">tükendi</span>, çarkıfelek meyvesi.<br>Ekstralar: krem şanti 1,50 € · meyve sosu 0,50 €</p>']},
  {id:"boissons",t:["Les boissons","Soft drinks"],nv:["Boissons","Drinks"],
   cans:[["Canettes 33 cl","Cans 33 cl"],2.5,["Coca-Cola","Coca-Cola Zéro","Coca-Cola Cherry","Orangina","Fanta","Sprite","Oasis Tropical",["Oasis pomme cassis framboise","Oasis apple blackcurrant raspberry"],"Ice Tea","Perrier","Ayran"]],
   groups:[[["Jus de fruits","Fruit juices"],[[["Abricot 25 cl","Apricot 25 cl"],3.8],[["Ananas 25 cl","Pineapple 25 cl"],3.8],[["Pomme 25 cl","Apple 25 cl"],3.8],[["Fraise 25 cl","Strawberry 25 cl"],3]]],
