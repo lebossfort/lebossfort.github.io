@@ -251,7 +251,7 @@ const L=x=>{if(Array.isArray(x)&&x[lg])return x[lg];const f=Array.isArray(x)?x[0
 const fmt=[new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}),new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR'}),new Intl.NumberFormat('tr-TR',{style:'currency',currency:'EUR'}),new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'})];
 const pr=v=>fmt[lg].format(v);
 // Plats épuisés aujourd'hui : mettre le nom français exact (pour une taille dans un groupe : "Groupe | Taille")
-const OUT=[];
+const OUT=["Vin rouge · Côte du Rhône Prieuré de St-Julien | ½ bouteille 37,5 cl"];
 const SOLD=["Épuisé","Sold out","Tükendi","Uitverkocht"];
 // Photos des plats (nom français exact -> fichier dans /menu/photos)
 const PH={"Fondant au chocolat avec crème anglaise":"fondant","Tiramisu du moment":"tiramisu","Assiette escalope de poulet grillé":"escalope","Assiette Kebab":"kebab","Plat terre cuite Köfte":"terrecuite","Plat terre cuite Tavuk":"terrecuite","Assiette du Boss":"boss","Beyti Tavuk":"beyti","Salade César":"cesar","Baklava":"baklava","Künefe":"kunefe","Assiette Iskender":"iskender","Assiette grillade mixte":"mixte"};
