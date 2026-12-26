@@ -22,6 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Fira Sans",s
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 :root{color-scheme:only light}
 .note .ko{opacity:.55}.note .kot{color:#c62828;font-weight:700;font-size:.82em;text-transform:uppercase;letter-spacing:.03em}
+.chips span.cout{color:#9a8a76;text-decoration:line-through;background:#f4ede0}.chips span.cout i{font-style:normal;display:inline-block;margin-left:4px;color:#c62828;font-weight:700;font-size:.75em;text-transform:uppercase;text-decoration:none}
 </style>
 </head>
 <body>
@@ -259,13 +260,13 @@ const PH={"Fondant au chocolat avec crème anglaise":"fondant","Tiramisu du mome
 const K0=x=>Array.isArray(x)?x[0]:x;
 const row=(n,p,d,gk)=>{const k0=Array.isArray(n)?n[0]:n,ph=PH[k0];if(ph)return '<div class="it ph"><button type="button" class="th" data-ph="'+ph+'" data-n="'+L(n).replace(/"/g,'&quot;')+'" aria-label="Photo"><img src="photos/'+ph+'-mini.jpg" alt="" loading="lazy"></button><div>'+row0(n,p,d,gk)+'</div></div>';return row0(n,p,d,gk)};
 const row0=(n,p,d,gk)=>{const dd=d?L(d):'',o=OUT.includes(Array.isArray(n)?n[0]:n)||(gk&&OUT.includes(gk));return '<div class="it'+(o?' out':'')+'"><div class="r"><span class="n">'+L(n)+'</span>'+'<span class="dot"></span><span class="p">'+pr(p)+'</span></div>'+(o?'<div class="so"><span class="tag">'+SOLD[lg]+'</span></div>':'')+''+(dd?'<div class="d">'+dd+'</div>':'')+'</div>'};
-const chips=a=>'<div class="chips">'+a.map(x=>'<span>'+L(x)+'</span>').join('')+'</div>';
+const chips=(a,g)=>'<div class="chips">'+a.map(x=>(g&&OUT.includes(g+' | '+K0(x)))?'<span class="cout">'+L(x)+' <i>'+SOLD[lg]+'</i></span>':'<span>'+L(x)+'</span>').join('')+'</div>';
 function render(){
  document.documentElement.lang=['fr','en','tr','nl'][lg];
  document.getElementById('menu').innerHTML=M.map(s=>'<section id="'+s.id+'"><h2>'+L(s.t)+'</h2>'
   +(s.sub?'<p class="note" style="text-align:center;margin:-6px 0 6px">'+s.sub+'</p>':'')
-  +(s.cans?'<h3 style="text-align:center">'+L(s.cans[0])+'</h3><div class="big">'+pr(s.cans[1])+'</div>'+chips(s.cans[2]):'')
-  +(s.glass?'<h3 style="text-align:center;margin-top:22px">'+L(s.glass[0])+'</h3><div class="big">'+pr(s.glass[1])+'</div>'+chips(s.glass[2]):'')
+  +(s.cans?'<h3 style="text-align:center">'+L(s.cans[0])+'</h3><div class="big">'+pr(s.cans[1])+'</div>'+chips(s.cans[2],K0(s.cans[0])):'')
+  +(s.glass?'<h3 style="text-align:center;margin-top:22px">'+L(s.glass[0])+'</h3><div class="big">'+pr(s.glass[1])+'</div>'+chips(s.glass[2],K0(s.glass[0])):'')
   +(s.chips?chips(s.chips):'')
   +(s.i||[]).map(x=>row(x[0],x[1],x[2])).join('')
   +(s.groups||[]).map(g=>'<h3>'+L(g[0])+'</h3>'+g[1].map(x=>row(x[0],x[1],undefined,K0(g[0])+' | '+K0(x[0]))).join('')).join('')
