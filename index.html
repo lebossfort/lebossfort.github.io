@@ -141,7 +141,7 @@ section.hero::after{z-index:2}section.hero>.in{z-index:3}section.hero>.hdots{z-i
   <canvas class="nyh" id="nyh" aria-hidden="true"></canvas>
   <div class="facf" aria-hidden="true"><img src="facade-devant.webp" alt=""></div>
   <span class="hdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-  <div class="nyw" id="nyw"><p class="t" id="nywT">Bonne année 2027 !</p><div class="cd" id="nywC" role="timer" aria-live="off"><div><b>0</b><small>jours</small></div><div><b>0</b><small>heures</small></div><div><b>0</b><small>min</small></div><div><b>0</b><small>s</small></div></div></div>
+  <div class="nyw" id="nyw"><p class="t" id="nywT">Bientôt 2027 !</p><div class="cd" id="nywC" role="timer" aria-live="off"><div><b>0</b><small>jours</small></div><div><b>0</b><small>heures</small></div><div><b>0</b><small>min</small></div><div><b>0</b><small>s</small></div></div></div>
   <div class="in">
     <div class="kick" data-t="kick">Restaurant</div>
     <h1>Le Boss Fort</h1>
@@ -605,9 +605,9 @@ const party=()=>{if(calm||busy)return;busy=true;const f=document.createElement('
  const go=t=>{const dt=l?Math.min(.04,(t-l)/1000):.016;l=t;e+=dt;g.clearRect(0,0,w,h);let live=0;for(const q of Q){q.y+=q.v*dt;q.a+=q.r*dt;if(q.y>h+20)continue;live++;g.save();g.translate(q.x+Math.sin(q.a*.6)*14,q.y);g.rotate(q.a);g.scale(1,Math.cos(q.a*1.4));g.fillStyle=q.k;g.fillRect(-q.s/2,-q.s*.8,q.s,q.s*1.6);g.restore()}
   if(live&&e<7)requestAnimationFrame(go);else{f.remove();busy=false}};requestAnimationFrame(go)};
 const END=Date.parse('2027-01-01T00:00:00+01:00'),NW=document.getElementById('nyw'),NT=document.getElementById('nywT'),NC=[...document.querySelectorAll('#nywC>div')];
-const TT=['Bonne année 2027 !','Happy New Year 2027!','Mutlu yıllar 2027!'],UU=[['jours','heures','min','s'],['days','hours','min','s'],['gün','saat','dk','sn']],U1=[['jour','heure'],['day','hour'],['gün','saat']];
+const T0=['Bientôt 2027 !','2027 is almost here!','2027 geliyor!'],TT=['Bonne année 2027 !','Happy New Year 2027!','Mutlu yıllar 2027!'],UU=[['jours','heures','min','s'],['days','hours','min','s'],['gün','saat','dk','sn']],U1=[['jour','heure'],['day','hour'],['gün','saat']];
 let was=Date.now()>=END;
-const tick=()=>{const l=({en:1,tr:2})[document.documentElement.lang]||0,r=END-Date.now(),on=r<=0;NW.classList.toggle('on',on);NT.textContent=TT[l];
+const tick=()=>{const l=({en:1,tr:2})[document.documentElement.lang]||0,r=END-Date.now(),on=r<=0;NW.classList.toggle('on',on);NT.textContent=(on?TT:T0)[l];
  if(!on){const x=Math.ceil(r/1000);[Math.floor(x/86400),Math.floor(x/3600)%24,Math.floor(x/60)%60,x%60].forEach((v,i)=>{NC[i].firstChild.textContent=i>1?String(v).padStart(2,'0'):v;NC[i].lastChild.textContent=i<2&&v<2?U1[l][i]:UU[l][i]})}
  if(on&&!was){was=true;party()}};
 tick();setInterval(tick,1000);new MutationObserver(tick).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
