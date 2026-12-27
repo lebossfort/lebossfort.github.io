@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
+<!-- Samsung Internet ignore "only light" : on declare "light dark" et on garde le creme en mode sombre. Le CSS "only light" protege Chrome. -->
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <title>Menu · Le Boss Fort</title>
 <meta name="description" content="Menu du restaurant Le Boss Fort à Mâcon : grillades, kebab, plats turcs. Français, English, Türkçe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +22,7 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 :root{color-scheme:only light}
+@media (prefers-color-scheme:dark){:root{color-scheme:only light;--bg:#fbf6ec;--ink:#2a1d12;--soft:#6b5946;--gold:#a8772a;--line:#d9c9ac}html{background:#fbf6ec}body{background:#fbf6ec;color:#2a1d12}}
 .note .ko{opacity:.55}.note .kot{color:#c62828;font-weight:700;font-size:.82em;text-transform:uppercase;letter-spacing:.03em}
 .chips span.cout{color:#9a8a76;text-decoration:line-through;background:#f4ede0}.chips span.cout i{font-style:normal;display:inline-block;margin-left:4px;color:#c62828;font-weight:700;font-size:.75em;text-transform:uppercase;text-decoration:none}
 </style>

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
+<!-- Samsung Internet ignore "only light" : on declare "light dark" et on garde le creme en mode sombre. Le CSS "only light" protege Chrome. -->
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <title>Le Boss Fort</title>
 <meta name="description" content="Restaurant Le Boss Fort : grillades et spécialités turques. Ouvert du mercredi au dimanche, midi et soir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +25,8 @@ h2{font:700 clamp(30px,6vw,44px)/1.05 Cardo,serif;margin:0 0 10px;text-wrap:bala
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
 .lead{color:var(--soft);max-width:60ch;margin:0 0 24px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-:root{color-scheme:only light}
+:root,:root[data-theme]{color-scheme:only light}
+@media (prefers-color-scheme:dark){:root,:root[data-theme]{color-scheme:only light}html{background:#fbf6ec}body{background:#fbf6ec;color:#2a1d12}}
 </style>
 </head>
 <body>
@@ -174,7 +176,7 @@ section.hero::after{z-index:2}section.hero>.in{z-index:3}section.hero>.hdots{z-i
 .sc p{margin:0;color:var(--soft);font-size:16px}
 .pick{margin:18px 20px 20px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:15px}
 .pick span{color:var(--soft)}.pick b{white-space:nowrap;color:var(--green)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pick b{color:var(--mus)}}
+
 :root[data-theme=dark] .pick b{color:var(--mus)}
 .welcome{position:relative;margin-top:34px;border-radius:18px;overflow:hidden;aspect-ratio:16/7;min-height:220px}
 .welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
